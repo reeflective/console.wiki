@@ -1,5 +1,5 @@
 
-## Why default commands
+## Why default commands ?
 
 Some default commands might be useful if you want:
 - To manage the console configuration on the fly, and export/save it
@@ -20,23 +20,23 @@ console.AddHelpCommand("core")
 
 You can then use this command like this:
 ```
-prompt $ help <command> <subcommand> <sub-subcommand> ...
+$ help <command> <subcommand> <sub-subcommand> ...
 ```
 
 ### Config
 
-To add the `config` command and all its builtin subcommands:
-```
+To add the `config` command and all its builtin subcommands, available in **all** menus:
+```go
 // The command will be used with `config` (so you can avoid collisions with your owns), in the "core" group.
-config := console.AddConfigCommand("config", "core")
+console.AddConfigCommand("config", "core")
 ```
 
 
 ## Adding subcommands to the config command
 
 Because you might want to add specialized subcommands to the config command (a prime example 
-would be that you want to save the client configuration remotely, not just as file), you can use
-the command returned from the call above, and bind any number of specialized commands to it.
+would be that you want to save the client configuration remotely, not just as file), you can 
+bind any number of specialized commands to it.
 
 Below is such an example of a command, that takes the current configuration and sends it 
 to a server. (Details on the command declaration and binding are found in the next page):
@@ -48,7 +48,8 @@ type SaveConfig struct{}
 // Execute - Save the current console configuration.
 func (c *SaveConfig) Execute(args []string) (err error) {
 
-	currentConf := Console.ExportConfig()
+        // Get the configuration from the console
+	currentConf := console.ExportConfig()
 	confBytes, err := json.Marshal(currentConf)
 	if err != nil {
 		fmt.Printf(util.Error+"Error marshaling config: %s\n", err.Error())
@@ -75,7 +76,7 @@ func (c *SaveConfig) Execute(args []string) (err error) {
 And then, once declared, binding this command to the config root command:
 
 ```go
-	console.AddConfigSubCommand(constants.ConfigSaveStr,
+	console.AddConfigSubCommand("save",
 		"save the current console configuration on the server, to be used by all clients of this user",
 		"",
 		"user-added config commands",
@@ -83,4 +84,7 @@ And then, once declared, binding this command to the config root command:
 		func() interface{} { return &SaveConfig{} })
 ```
 
-Any level of nesting is possible on this subcommand as well.
+Any level of nesting is possible on this subcommand as well: the function above returns 
+a `*Command` type to which you can attach everything like in other commands.
+
+[config-save-pic]()
