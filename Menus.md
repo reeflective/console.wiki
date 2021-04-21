@@ -62,7 +62,7 @@ func (ch *connectHost) Execute(args []string) (err error) {
 
         // At the beginning, we are in our main context (the default one)
         // where we have a bunch of server commands.
-        current := console.CurrentMenu()  // Name: ""
+        current := console.CurrentMenu()  // Name: "Server"
 
         // Here we connect over to our host with our application code, etc.
         // Maybe this might give you state to use later for prompts, etc.
