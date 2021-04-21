@@ -1,5 +1,5 @@
 
-## Different menus
+# Different menus
 
 One of the key differences between this application library and most others is the ability
 to easily declare different "menus", in which commands (and some other things) are segregated.
@@ -10,7 +10,7 @@ The list of things that are specific to a menu grossly includes:
 - Prompt strings and their lower-level settings
 
 
-## The default menu
+# The default menu
 
 By default, when a new console is instantiated, a menu named "" is created, and many methods
 such as `console.Add()`, `console.AddCommand()` will attach commands and stuff to this default menu.
@@ -26,7 +26,7 @@ In our case the base `""` menu is the current one by default, so you can grab
 it like this, and then manipulate it. It should be better for consistency.
 
 
-## Creating menus 
+# Creating menus 
 
 In our tutorials we will use 2 menus: a `Server` and a `Remote`, which might be a scenario for a SSH client.
 If you need several menus, create them like this:
@@ -38,7 +38,7 @@ serverMenu := console.NewMenu("Server")
 remoteMenu := console.NewMenu("Remote") 
 ```
 
-## Switching between menus
+# Switching between menus
 
 To make the server menu as the current one (remember the `""` menu is still the current):
 ```go

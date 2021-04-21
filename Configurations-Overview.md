@@ -1,5 +1,5 @@
 
-## Console & Menu configuration
+# Console & Menu configuration
 
 The console can load, use, modify and export parts of its state through a `Config` type:
 ```go
@@ -16,7 +16,7 @@ As explained below, this configuration stores state that might apply accross all
 or be specific to each.
 
 
-## Global settings
+# Global settings
 
 ### Simple settings
 These settings apply to all menus:
@@ -33,7 +33,7 @@ choose the color.
 [syntax-highlighting-config]()
 
 
-## Per-menu settings
+# Per-menu settings
 
 Each menu has its own Prompt settings and values:
 - `Prompts` is a map in which each menu is a key, and the value is a prompt configuration. For each created menu there is a 
@@ -61,7 +61,7 @@ type PromptConfig struct {
 - `MultilinePrompt` is the prompt string for the 2nd line (the one of the cursor).
 
 
-## Declaring & Loading a configuration
+# Declaring & Loading a configuration
 
 Users who would like to programmatically setup a configuration (ex: stock configurations that your app would load by default)
 shoud use the following function to create it, before any modification:
@@ -79,7 +79,7 @@ console.LoadConfig(config)
 ```
 
 
-## Command for management & on-the-fly changes
+# Command for management & on-the-fly changes
 
 The library includes a default "config" command, that allows the user to manipulate its configuration on the fly.
 Some settings apply to all menus, and some others (prompt settings), are specific to each. Below a demonstration
@@ -93,7 +93,7 @@ Go to the next page, ["Defaul Commands"](https://github.com/maxlandon/gonsole/wi
 how to declare this command on the console.
 
 
-## Exporting the configuration
+# Exporting the configuration
 
 The current configuration, spanning all available menus, can be exported either to a file, or printed to STDOUT.
 

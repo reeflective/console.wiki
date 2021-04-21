@@ -1,5 +1,5 @@
 
-## Input Modes
+# Input Modes
 
 Two input modes are available in this console: Vim or Emacs. Choosing one of them is as simple as changing the value:
 - In the config JSON struct: `"InputMode": "vim"` or `"InputMode": "emacs"`
@@ -9,7 +9,7 @@ See the [Vim Keys & Shortcuts](https://github.com/maxlandon/gonsole/wiki/Vim-Key
 user page for the list of supported Vim features. Also contains the few Emacs bindings.
 
 
-## Feeding Prompts with Callbacks (before start)
+# Feeding Prompts with Callbacks (before start)
 
 Before changing things in the configuration, you must know that each menu prompt can be fed with its own callback functions.
 For instance, to bind elements to our server menu, we do:
@@ -23,7 +23,7 @@ have to populate them. The Go code is documented with how to populate, check you
 - `serverPrompt.Colors`    - color/effects callbacks (the console gives a list as default)
 
 
-## Modifying Prompt Strings
+# Modifying Prompt Strings
 
 Then, you can set the prompt strings through the configuration, using any of the available callbacks. Any string that does not
 include them will still be used as the prompt string, but no dynamic evaluation will take place. If you still have your console 
@@ -40,7 +40,7 @@ serverPrompt.Right = "{fw}{timestamp}{reset}"   // An eventual timestamp callbac
 ```
 
 
-## Modifying prompts on the fly
+# Modifying prompts on the fly
 
 All of these values can be modified on the fly by your users, like in the following picture. However, once there changes are done,
 they can only export their newly changed configuration to a file or to STDOUT. 

@@ -1,5 +1,5 @@
 
-## Why default commands ?
+# Why default commands ?
 
 Some default commands might be useful if you want:
 - To manage the console configuration on the fly, and export/save it
@@ -8,7 +8,7 @@ Some default commands might be useful if you want:
 These commands are not automatically bound to the console.
 
 
-## Binding default commands
+# Binding default commands
 
 ### Help
 
@@ -32,7 +32,7 @@ console.AddConfigCommand("config", "core")
 ```
 
 
-## Adding subcommands to the config command
+# Adding subcommands to the config command
 
 Because you might want to add specialized subcommands to the config command (a prime example 
 would be that you want to save the client configuration remotely, not just as file), you can 

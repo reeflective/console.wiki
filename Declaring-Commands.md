@@ -164,16 +164,99 @@ console.ShowCommands("filter")
 ```
 
 
+-----
 # Go-Flags struct tags
 
 Below is a list of the available go-flags struct tags you can use, separated for commands, arguments and options.
 For each subsection, an example is given for our `myCommand` and `mySubCommand` examples above.
 
 
-### Commands (and subcommands)
+## Commands (and subcommands)
+
+The following struct tags can be attached to structs so that they become commands/subcommands:
+        ```
+        command:              when specified on a struct field, makes the struct
+                              field a (sub)command with the given name (optional)
+        subcommands-optional: when specified on a command struct field, makes
+                              any subcommands of that command optional (optional)
+        alias:                when specified on a command struct field, adds the
+                              specified name as an alias for the command. Can be
+                              be specified multiple times to add more than one
+                              alias (optional)
+        ```
+
+**Example**
+
+```go
+type MyCommand struct {
+
+        // Arguments and options of the root command come here
+
+        MySubCommand struct {
+
+                // Arguments and options of the subcommand come here
+
+        } `command:"mysubcommand" alias:"myalias" subcommands-optional:"yes"` 
+}
+```
 
 
-### Arguments
+## Arguments
+
+**Tags**
+The following struct tags can be attached to **struct** fields that are meant to be arguments. 
+The arguments themselves are described below, in the example.
+```
+positional-args:      when specified on a field with a struct type,
+                      uses the fields of that struct to parse remaining
+                      positional command line arguments into (in order
+                      of the fields). If a field has a slice type,
+                      then all remaining arguments will be added to it.
+                      Positional arguments are optional by default,
+                      unless the "required" tag is specified together
+                      with the "positional-args" tag. The "required" tag
+                      can also be set on the individual rest argument
+                      fields, to require only the first N positional
+                      arguments. If the "required" tag is set on the
+                      rest arguments slice, then its value determines
+                      the minimum amount of rest arguments that needs to
+                      be provided (e.g. `required:"2"`) (optional)
+
+required:         if non empty, makes the option required to appear on the command
+                  line. If a required option is not present, the parser will
+                  return ErrRequired (optional)
+```
+
+**Example**
+```
+type MyCommand struct {
+
+        // All positional arguments used by this command
+        Args struct {
+
+        } `positional-args:"yes" required:"yes"`
+}
+```
+
+**Tags**
+Then, you can declare fields in this argument struct, like this:
+```
+positional-arg-name:  used on a field in a positional argument struct; name
+                      of the positional argument placeholder to be shown in
+                      the help (optional)
+ 
+required:             The "required" tag can be set on the individual rest argument
+                      fields, to require only the first N positional
+                      arguments. If the "required" tag is set on the
+                      rest arguments slice, then its value determines
+                      the minimum amount of rest arguments that needs to
+                      be provided (e.g. `required:"2"`). You can also specify
+                      a range (e.g. `required:"1-3"`)(optional)
+
+description:        the description of the argument (optional)
+```
+
+**Example**
 
 
-### Options (and groups)
+## Options (and groups)
