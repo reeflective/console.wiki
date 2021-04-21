@@ -204,6 +204,7 @@ type MyCommand struct {
 ## Arguments
 
 **Tags**
+
 The following struct tags can be attached to **struct** fields that are meant to be arguments. 
 The arguments themselves are described below, in the example.
 ```
@@ -228,6 +229,7 @@ required:         if non empty, makes the option required to appear on the comma
 ```
 
 **Example**
+
 ```go
 type MyCommand struct {
 
@@ -239,6 +241,7 @@ type MyCommand struct {
 ```
 
 **Tags**
+
 Then, you can declare fields in this argument struct, like this:
 ```
 positional-arg-name:  used on a field in a positional argument struct; name
@@ -257,6 +260,7 @@ description:        the description of the argument (optional)
 ```
 
 **Example**
+
 ```go
 type MyCommand struct {
         Args struct {
@@ -289,6 +293,7 @@ Go-flags options are structured by groups, and therefore a struct marked with so
 following fields will be considered a valid group of options.
 
 **Tags**
+
 ```
 group:                when specified on a struct field, makes the struct
                       field a separate group with the given name (optional)
@@ -322,6 +327,7 @@ except that you have way more possibilities.
 
 
 **Tags**
+
 ```
 short:            the short name of the option (single character)
 long:             the long name of the option
@@ -369,6 +375,7 @@ no-ini:         if non-empty this field is ignored as an ini option
 ```
 
 **Example**
+
 The following example illustrates many cases. We could as well separate every struct, etc...
 
 ```go
@@ -377,8 +384,6 @@ The following example illustrates many cases. We could as well separate every st
 type StageOptions struct {
 	// CoreOptions - All options about OS/arch, files to save, debugs, etc.
 	CoreOptions struct {
-		// OS       string `long:"os" short:"o" description:"target host operating system" default:"windows" value-name:"stage OS"`
-		// Arch     string `long:"arch" short:"a" description:"target host CPU architecture" default:"amd64" value-name:"stage architectures"`
 		Platform string `long:"platform" short:"O" description:"os/arch target platform (completed)" default:"windows/amd64" value-name:"target platform"`
 		Format   string `long:"format" short:"f" description:"output formats (exe, shared (DLL), service (see 'psexec' for info), shellcode (Windows only)" default:"exe" value-name:"stage formats"`
 		Profile  string `long:"profile-name" description:"implant profile name to use (use with generate-profile)"`
