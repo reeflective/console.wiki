@@ -3,7 +3,7 @@ You should now have a few created menus, prompts setup for each, default command
 We can now go on and look at how to declare commands and bind them to the console, and other details.
 
 
-## Explanations of commands and libraries 
+# Explanations of commands and libraries 
 
 As said in the README, this library a wrapper around a readline console library, and the useful
 [go-flags] command library. The latter uses reflection and struct fields to transform pretty much
@@ -15,10 +15,11 @@ shell, with a single execution lifetime, therefore with only one instance of eac
 Therefore, this library requires to pass these structs, but through a very simple function that will
 yield such an instance at **every** console execution loop, so that options and argument values are reset.
 
-We first start by looking at these structs, the fields you can use (so a direct link to the go-flags documentation, and a reminder of all struct tags that you can find below)
+We first start by looking at these structs, without care for the fields you can use, and later on we add 
+them (with a direct link to the go-flags documentation, and a reminder of all struct tags that you can find below)
 
 
-## Writing a command struct
+# Writing a command struct
 
 At the simplest, declaring a command is just declaring a struct type, and a method:
 ```go
@@ -36,9 +37,9 @@ func (m *MyCommand) Execute(args []string) (err error) {
 }
 ```
 
-## Binding the command
+# Binding the command
 
-Now that we have the command implementation, we need to bind it to the console. You can either bind it 
+Now that we have the command implementation stub, we need to bind it to the console. You can either bind it 
 to the console itself, in which case the command is bound to the "" context, or to a given menu. 
 We use our server context example here. This can be done in two ways:
 
@@ -57,7 +58,7 @@ We use our server context example here. This can be done in two ways:
 		func() interface{} { return &SaveConfig{} })                                // Generator function, yielding instances of this command. RETURN A POINTER TO THE STRUCT !
 ```
 
-**NOTES:** 
+**Notes:** 
 - The `myCommand` variable that this function returns is the actual 
 `gonsole.Command` wrapper, to which we will bind some completions later.
 - You **MUST return a pointer** to the struct in the function generator.
@@ -87,7 +88,7 @@ serverMenu.Add(cmd) // The command returned is the same object.
 ```
 
 
-## Adding subcommands
+# Adding Subcommands
 
 As well, there are two ways to declare subcommands to this root `myCommand`:
 - By embedding a struct marked with some fields (see below for this fields)
@@ -144,13 +145,30 @@ mySubCommand := myCommand.AddCommand("mySubCommand",
 ```
 
 
-## Command filters
+# Command filters
+
+In addition to contexts, you might want to make some commands only available when certain conditions are met
+(for instance, Windows commands being available only if the host is on Windows, or anything else)
+This what the `[]string{""}` field parameter above is used for. You can add as many filters as you need.
 
 
-## Go-Flags struct tags
+By default, all these filters are inactive, i.e these commands are generated and made available at each loop.
+To hide all commands marked with the "filter" value, until further notice:
+```go
+console.HideCommands("filter")
+```
+
+And to make them available again:
+```go
+console.ShowCommands("filter")
+```
+
+
+# Go-Flags struct tags
 
 Below is a list of the available go-flags struct tags you can use, separated for commands, arguments and options.
-This structure mimics what you found above in the [Writing a command struct](https://github.com/maxlandon/gonsole/wiki/Declaring-Commands#writing-a-command-struct) Section.
+For each subsection, an example is given for our `myCommand` and `mySubCommand` examples above.
+
 
 ### Commands (and subcommands)
 
