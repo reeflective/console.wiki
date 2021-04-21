@@ -1,5 +1,5 @@
 
-### Introduction
+## Introduction
 
 The Github documentation for gonsole is not a fully exhaustive list of what you can do, because
 I judge the code to be well documented for the most part. I might be wrong though.
@@ -21,11 +21,14 @@ this library (drop your example if you come from the README):
 ```go
 var console = gonsole.NewConsole()
 ```
+This variable could be global or not, it's up to you. In the rest of the documentation we'll act as 
+if it was, but there really are many possibilities of passing it here and there. You know Go.
+
 
 -------
-### Table of Contents 
+## Table of Contents 
 
-#### Developers 
+### Developers 
 * [Menus](https://github.com/maxlandon/gonsole/wiki/Menus)
 * [Configurations Overview](https://github.com/maxlandon/gonsole/wiki/Configurations-Overview)
 * [Setting Prompts & Input Modes](https://github.com/maxlandon/gonsole/wiki/Prompts-&-Input-Modes)
@@ -37,7 +40,7 @@ var console = gonsole.NewConsole()
 * [History sources and declaration](https://github.com/maxlandon/gonsole/wiki/History-Sources-Declaration)
 * [Prompt Refresh methods](https://github.com/maxlandon/gonsole/wiki/Prompt-Refresh)
 
-#### Users
+### Users
 - [Vim Keys & Shortcuts](https://github.com/maxlandon/gonsole/wiki/Vim-Keys-&-Shortcuts)
 - [History sources](https://github.com/maxlandon/gonsole/wiki/History-Sources)
 - [Completions & Tab Search](https://github.com/maxlandon/gonsole/wiki/Completions-&-Tab-Search)
@@ -45,4 +48,4 @@ var console = gonsole.NewConsole()
 
 
 -------
-### File Contents
+## File Contents
