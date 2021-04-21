@@ -174,16 +174,16 @@ For each subsection, an example is given for our `myCommand` and `mySubCommand` 
 ## Commands (and subcommands)
 
 The following struct tags can be attached to structs so that they become commands/subcommands:
-        ```
-        command:              when specified on a struct field, makes the struct
-                              field a (sub)command with the given name (optional)
-        subcommands-optional: when specified on a command struct field, makes
-                              any subcommands of that command optional (optional)
-        alias:                when specified on a command struct field, adds the
-                              specified name as an alias for the command. Can be
-                              be specified multiple times to add more than one
-                              alias (optional)
-        ```
+```
+command:              when specified on a struct field, makes the struct
+                      field a (sub)command with the given name (optional)
+subcommands-optional: when specified on a command struct field, makes
+                      any subcommands of that command optional (optional)
+alias:                when specified on a command struct field, adds the
+                      specified name as an alias for the command. Can be
+                      be specified multiple times to add more than one
+                      alias (optional)
+```
 
 **Example**
 
@@ -228,7 +228,7 @@ required:         if non empty, makes the option required to appear on the comma
 ```
 
 **Example**
-```
+```go
 type MyCommand struct {
 
         // All positional arguments used by this command
@@ -257,6 +257,170 @@ description:        the description of the argument (optional)
 ```
 
 **Example**
+```go
+type MyCommand struct {
+        Args struct {
+                Path string         `description:"path the file we want to copy"`
+                Iterations uint64   `description:"number of times we will copy"`
+                OtherFiles []string `description:"at least 2 other to files to copy" required:"2"`
+
+        } `positional-args:"yes" required:"yes"` // required, here makes all arguments required by default
+}
+```
+
+Or an alternative, where `Values` has minimum 1 arg required and 3 maximum. 
+All following arguments will be parsed into the `OtherFiles` field.
+
+```go
+type MyCommand struct {
+        Args struct {
+                Path string         `description:"path the file we want to copy"`
+                Values []uint64     `description:"a series of uint64 values" required:"1-3"`
+                OtherFiles []string `description:"at least 2 other to files to copy"`
+
+        } `positional-args:"yes"` 
+}
+```
 
 
 ## Options (and groups)
+
+Go-flags options are structured by groups, and therefore a struct marked with some of the 
+following fields will be considered a valid group of options.
+
+**Tags**
+```
+group:                when specified on a struct field, makes the struct
+                      field a separate group with the given name (optional)
+namespace:            when specified on a group struct field, the namespace
+                      gets prepended to every option's long name and
+                      subgroup's namespace of this group, separated by
+                      the parser's namespace delimiter (optional)
+env-namespace:        when specified on a group struct field, the env-namespace
+                      gets prepended to every option's env key and
+                      subgroup's env-namespace of this group, separated by
+                      the parser's env-namespace delimiter (optional)
+```
+
+**Example**
+
+```go
+type MyCommand struct {
+
+        BaseOptions struct {
+                
+        } `group:"base options"`
+
+        AdvancedOptions struct {
+
+        } `group:"advanced options"`
+}
+```
+
+Then, you can populate these groups with fields, the same way as for arguments, 
+except that you have way more possibilities.
+
+
+**Tags**
+```
+short:            the short name of the option (single character)
+long:             the long name of the option
+required:         if non empty, makes the option required to appear on the command
+                  line. If a required option is not present, the parser will
+                  return ErrRequired (optional)
+description:      the description of the option (optional)
+long-description: the long description of the option. Currently only
+                  displayed in generated man pages (optional)
+no-flag:          if non-empty, this field is ignored as an option (optional)
+
+optional:       if non-empty, makes the argument of the option optional. When an
+                argument is optional it can only be specified using
+                --option=argument (optional)
+optional-value: the value of an optional option when the option occurs
+                without an argument. This tag can be specified multiple
+                times in the case of maps or slices (optional)
+default:        the default value of an option. This tag can be specified
+                multiple times in the case of slices or maps (optional)
+default-mask:   when specified, this value will be displayed in the help
+                instead of the actual default value. This is useful
+                mostly for hiding otherwise sensitive information from
+                showing up in the help. If default-mask takes the special
+                value "-", then no default value will be shown at all
+                (optional)
+env:            the default value of the option is overridden from the
+                specified environment variable, if one has been defined.
+                (optional)
+env-delim:      the 'env' default value from environment is split into
+                multiple values with the given delimiter string, use with
+                slices and maps (optional)
+value-name:     the name of the argument value (to be shown in the help)
+                (optional)
+choice:         limits the values for an option to a set of values.
+                Repeat this tag once for each allowable value.
+                e.g. `long:"animal" choice:"cat" choice:"dog"`
+hidden:         if non-empty, the option is not visible in the help or man page.
+
+base: a base (radix) used to convert strings to integer values, the
+      default base is 10 (i.e. decimal) (optional)
+
+ini-name:       the explicit ini option name (optional)
+no-ini:         if non-empty this field is ignored as an ini option
+                (optional)
+```
+
+**Example**
+The following example illustrates many cases. We could as well separate every struct, etc...
+
+```go
+// StageOptions - All these options, regrouped by area, are used by any command that needs full
+// configuration information for a stage Sliver implant.
+type StageOptions struct {
+	// CoreOptions - All options about OS/arch, files to save, debugs, etc.
+	CoreOptions struct {
+		// OS       string `long:"os" short:"o" description:"target host operating system" default:"windows" value-name:"stage OS"`
+		// Arch     string `long:"arch" short:"a" description:"target host CPU architecture" default:"amd64" value-name:"stage architectures"`
+		Platform string `long:"platform" short:"O" description:"os/arch target platform (completed)" default:"windows/amd64" value-name:"target platform"`
+		Format   string `long:"format" short:"f" description:"output formats (exe, shared (DLL), service (see 'psexec' for info), shellcode (Windows only)" default:"exe" value-name:"stage formats"`
+		Profile  string `long:"profile-name" description:"implant profile name to use (use with generate-profile)"`
+		Name     string `long:"name" short:"N" description:"implant name to use (overrides random name generation)"`
+		Save     string `long:"save" short:"s" description:"directory/file where to save binary"`
+		Debug    bool   `long:"debug" short:"d" description:"enable debug features (incompatible with obfuscation, and prevailing)"`
+	} `group:"core options"`
+
+	// TransportOptions - All options pertaining to transport/RPC matters
+	TransportOptions struct {
+		MTLS      []string `long:"mtls" short:"m" description:"mTLS C2 domain(s), comma-separated (ex: host:port)" env-delim:","`
+		DNS       []string `long:"dns" short:"n" description:"DNS C2 domain(s), comma-separated (ex: mydomain.com)" env-delim:","`
+		HTTP      []string `long:"http" short:"h" description:"HTTP(S) C2 domain(s)" env-delim:","`
+		NamedPipe []string `long:"named-pipe" short:"p" description:"Named pipe transport strings, comma-separated" env-delim:","`
+		TCPPivot  []string `long:"tcp-pivot" short:"i" description:"TCP pivot transport strings, comma-separated" env-delim:","`
+		Reconnect int      `long:"reconnect" short:"j" description:"attempt to reconnect every n second(s)" default:"60"`
+		MaxErrors int      `long:"max-errors" short:"k" description:"max number of transport errors" default:"10"`
+	} `group:"transport options"`
+
+	// SecurityOptions - All security-oriented options like restrictions.
+	SecurityOptions struct {
+		LimitDatetime  string `long:"limit-datetime" short:"w" description:"limit execution to before datetime"`
+		LimitDomain    bool   `long:"limit-domain-joined" short:"D" description:"limit execution to domain joined machines"`
+		LimitUsername  string `long:"limit-username" short:"U" description:"limit execution to specified username"`
+		LimitHosname   string `long:"limit-hostname" short:"H" description:"limit execution to specified hostname"`
+		LimitFileExits string `long:"limit-file-exists" short:"F" description:"limit execution to hosts with this file in the filesystem"`
+	} `group:"security options"`
+
+	// EvasionOptions - All proactive security options (obfuscation, evasion, etc)
+	EvasionOptions struct {
+		Canary      []string `long:"canary" short:"c" description:"DNS canary domain strings, comma-separated" env-delim:","`
+		SkipSymbols bool     `long:"skip-obfuscation" short:"b" description:"skip binary/symbol obfuscation"`
+		Evasion     bool     `long:"evasion" short:"e" description:"enable evasion features"`
+	} `group:"evasion options"`
+}
+```
+
+Then, we add these options into a command, as simple as that:
+
+```go
+type MyCommand struct {
+        StageOptions 
+}
+```
+
