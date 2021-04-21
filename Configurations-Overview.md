@@ -18,13 +18,13 @@ or be specific to each.
 
 ## Global settings
 
-#### Simple settings
+### Simple settings
 These settings apply to all menus:
 - `InputMode` is the editing mode of the console (Vim or Emacs)
 - `Hints` indicates whether or not the console should print command/option/argument hints.
 - `MaxTabCompleterRows` gives the maximum number of completion rows to be printed.
 
-#### Syntax highlighting
+### Syntax highlighting
 - `Highlighting` is a map containing some tokens that the console knows (commands, options, arguments, variables, etc).
 These tokens can be highlighted with a given color/escape, and its the value for each key. Note, in the following picture,
 that we have added user-provided expansion variables (env vars) for a given context. These are tokens for which you can also
@@ -36,7 +36,7 @@ choose the color.
 ## Per-menu settings
 
 Each menu has its own Prompt settings and values:
-- `Prompts` is map in which each menu is a key, and the value is a prompt configuration. For each created menu there is a 
+- `Prompts` is a map in which each menu is a key, and the value is a prompt configuration. For each created menu there is a 
 default configuration created and bound: look below on how to programmatically declare a configuration and load it.
 
 This is a prompt configuration. Note that this is neither the prompt itself, nor the entirety of the settings you can use.
@@ -89,9 +89,17 @@ of the settings applying on the fly. Note that:
 
 [config-commands-pic]()
 
+Go to the next page, ["Defaul Commands"](https://github.com/maxlandon/gonsole/wiki/Prompts-&-Input-Modes), to see
+how to declare this command on the console.
+
 
 ## Exporting the configuration
 
 The current configuration, spanning all available menus, can be exported either to a file, or printed to STDOUT.
 
 [config-export-pic]()
+
+Or programmatically accessible:
+```go
+config := console.Config()
+```

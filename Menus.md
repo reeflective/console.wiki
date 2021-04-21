@@ -26,7 +26,7 @@ In our case the base `""` menu is the current one by default, so you can grab
 it like this, and then manipulate it. It should be better for consistency.
 
 
-## Creating menus and switching
+## Creating menus 
 
 In our tutorials we will use 2 menus: a `Server` and a `Remote`, which might be a scenario for a SSH client.
 If you need several menus, create them like this:
@@ -37,6 +37,8 @@ serverMenu := console.NewMenu("Server")
 // remoteMenu will be used later
 remoteMenu := console.NewMenu("Remote") 
 ```
+
+## Switching between menus
 
 To make the server menu as the current one (remember the `""` menu is still the current):
 ```go
@@ -80,3 +82,8 @@ func (ch *connectHost) Execute(args []string) (err error) {
         return
 }
 ```
+
+The following is an example switching between menus with a function as simple as the 
+one above. Notice the changes in prompt strings and the command sets:
+
+[switch-menus-gif]
