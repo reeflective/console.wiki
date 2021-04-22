@@ -6,11 +6,6 @@ I judge the code to be well documented for the most part. I might be wrong thoug
 However and consequently, this documentation is more of a step-by-step tutorial on how to get
 the most out of the library, and trying to take into account some edge cases as well.
 
-As usual, **I suggest to read the documentation (1) in order, (2) recompiling and testing your
-project regularly**. And this for 2 reasons: catch your bugs quick, or notify me quick: this
-library works quite bug-free as compared to its feature set, but it has not been tested out by
-tens of persons. The list of files is given in a structured way below if you need a bit of code summary. 
-
 Also, parts of the documentation or some of its pictures are identical/similar to what you'll find in
 the [readline](https://github.com/maxlandon/readline/wiki). However **you should not use readline's
 documentation** and apply it to this library, because there are subtle differences even in little places 
@@ -28,8 +23,24 @@ if it was, but there really are many possibilities of passing it here and there.
 -------
 ## Table of Contents 
 
+As usual, **I suggest to read the documentation (1) in order, (2) recompiling and testing your
+project regularly**. And this for 2 reasons: catch your bugs quick, or notify me quick: this
+library works quite bug-free as compared to its feature set, but it has not been tested out by
+tens of persons. The list of files is given in a structured way below if you need a bit of code summary. 
+You might find that the documentation is quite long for an "easy-to-use" console library. Don't be fooled
+by the length: once you get it, it should be blazingly fast and easy to use.
+
+
 ### Developers 
-* [Menus](https://github.com/maxlandon/gonsole/wiki/Menus)
+<details>
+<summary> * [Menus](https://github.com/maxlandon/gonsole/wiki/Menus)</summary>
+
+    [Different Menus](https://github.com/maxlandon/gonsole/wiki/Menus#different-menus)
+    [The Default Menu](https://github.com/maxlandon/gonsole/wiki/Menus#the-default-menu)
+    [Creating Menus](https://github.com/maxlandon/gonsole/wiki/Menus#creating-menus)
+    [Switching between Menus](https://github.com/maxlandon/gonsole/wiki/Menus#switching-between-menus)
+</details>
+
 * [Configurations Overview](https://github.com/maxlandon/gonsole/wiki/Configurations-Overview)
 * [Setting Prompts & Input Modes](https://github.com/maxlandon/gonsole/wiki/Prompts-&-Input-Modes)
 * [Default commands](https://github.com/maxlandon/gonsole/wiki/Default-Commands)
