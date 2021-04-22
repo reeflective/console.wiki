@@ -1,6 +1,6 @@
 
 ------
-## Vim Input Mode
+# Vim Input Mode
 
 The shell understands the following Vim editing modes:
 - `INSERT`
@@ -65,7 +65,7 @@ Some of the keys and patterns above may be combined with (or override) the [impl
 
 
 ------
-## Vim Registers 
+# Vim Registers 
 
 
 **Available Registers**
@@ -95,7 +95,7 @@ You can also show and cycle through your current registers (as completions) with
 
 
 ------
-## Emacs Input Mode
+# Emacs Input Mode
 
 **Available shortcuts:**
 - `CtrlW`  - Delete back until the beginning of word under the cursor 
