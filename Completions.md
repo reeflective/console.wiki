@@ -145,6 +145,8 @@ func CompleteURL(last string) (prefix string, completions []*readline.Completion
 }
 ```
 
+[url-completer-gif]()
+
 
 # Binding Completions
 
@@ -206,3 +208,81 @@ of these is the following:
 - `EnvironmentVariables` - All environement variables found on the host with `os.GetEnv()`
 
 You can bind these completers to any command argument or option.
+
+
+# Populating Completion Groups (by type): A Reminder
+
+Below is an example of populating completion groups for each display type:
+
+#### Grid 
+
+This type is mostly used for items like directory/file paths,  or some command and option arguments.
+
+```go
+var grid = &readline.CompletionGroup {
+        DisplayType: readline.TabDisplayGrid,                                // Set the type of completion group we want
+        Name:        "files",                                                // Will appear on top of the group if not nil.
+        Suggestions: []string{"/home", "/path/to/dir", "/path/to/file.ext"}, // Candidates
+        TrimSlash:   true,                                                   // Used for directories. Please see Search & Navigation
+        MaxLength:   10,                                                     // Maximum 10 lines of completions
+}
+
+completions = append(completions, grid) // Adds up to any existing list of completion groups to be passed to the shell.
+```
+
+![tab-grid](../assets/grid.gif)
+
+
+#### Lists 
+
+Note that usually the list would be built in a for loop, so that the mapping for each candidate will be clearer.
+This mode allows you to add descriptions to each item, as well as an optional alias. The example below
+shows such a list, in command options are completed, with some of them having a short -f flag.
+
+```go
+var optionsList = &readline.CompletionGroup{
+        DisplayType: readline.TabDisplayList,                                  
+        Name: "command options",
+        Description: "a group of command options"                                // Currently not printed anywhere
+        Suggestions: []string{"--force", "--long-option", "--remove", "--save"}, // Normal candidates
+        Aliases: []string{"-f", "", "-l", "-r", "-s"},                           // Alternative candidates, printed besides.
+        Descriptions: map[string]string{                                         // Descriptions are printed besides.
+                "--force":          "force the command action",
+                "--long-option":    "description for a long option",
+                "--remove":         "remove the argument",
+                "--save":           "save the argument to file",
+        }
+        MaxLength: 10 // Just here to mention that the engine will not take it into account: we have aliases.
+}
+```
+
+![tab-list](../assets/list.gif)
+
+
+#### Maps
+
+- This type is visually identical to the List type, but which the description is the actual candidate. 
+This is used for things like history lines. To be noted, declaring such ones works **the same way** as for Maps.
+
+```go
+var commandHistory = &readline.CompletionGroup{
+        DisplayType: readline.TabDisplayMap,                                    
+        Name: "command history",
+        Suggestions: []string{"ls -al /path", "command subcommand --options", "another command"}
+        Descriptions: "1", "2", "3",            // You could replace with anything: a context string, a timestamp, whatever
+        MaxLength: 20,                          // Works correctly
+}
+```
+
+![tab-map](../assets/map.gif)
+
+
+## Stacking completion groups
+
+As you can see in the return values of the `TabCompleter` function [here](https://github.com/maxlandon/readline/completers/tab-completer.go), 
+the Completion engine accepts lists of completion groups: it will combine them for printing, search and navigation, respecting the order in which
+they are in the completion groups list. 
+
+Such an example:
+![multiple-groups](../assets/stacking-completions.gif)
+
