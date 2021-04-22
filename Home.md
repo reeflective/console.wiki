@@ -33,7 +33,7 @@ by the length: once you get it, it should be blazingly fast and easy to use.
 
 ### Developers 
 <details>
-<summary> * [Menus](https://github.com/maxlandon/gonsole/wiki/Menus)</summary>
+<summary> * Menus</summary>
 
     [Different Menus](https://github.com/maxlandon/gonsole/wiki/Menus#different-menus)
     [The Default Menu](https://github.com/maxlandon/gonsole/wiki/Menus#the-default-menu)
@@ -60,3 +60,11 @@ by the length: once you get it, it should be blazingly fast and easy to use.
 
 -------
 ## File Contents
+<!-- <details> -->
+<!-- <summary> * [Menus](https://github.com/maxlandon/gonsole/wiki/Menus)</summary> -->
+<!--  -->
+<!--     [Different Menus](https://github.com/maxlandon/gonsole/wiki/Menus#different-menus) -->
+<!--     [The Default Menu](https://github.com/maxlandon/gonsole/wiki/Menus#the-default-menu) -->
+<!--     [Creating Menus](https://github.com/maxlandon/gonsole/wiki/Menus#creating-menus) -->
+<!--     [Switching between Menus](https://github.com/maxlandon/gonsole/wiki/Menus#switching-between-menus) -->
+<!-- </details> -->
