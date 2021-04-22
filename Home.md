@@ -33,12 +33,12 @@ by the length: once you get it, it should be blazingly fast and easy to use.
 
 ### Developers 
 <details>
-<summary> * Menus</summary>
+<summary> Menus</summary>
 
-    [Different Menus](https://github.com/maxlandon/gonsole/wiki/Menus#different-menus)
-    [The Default Menu](https://github.com/maxlandon/gonsole/wiki/Menus#the-default-menu)
-    [Creating Menus](https://github.com/maxlandon/gonsole/wiki/Menus#creating-menus)
-    [Switching between Menus](https://github.com/maxlandon/gonsole/wiki/Menus#switching-between-menus)
+[Different Menus](https://github.com/maxlandon/gonsole/wiki/Menus#different-menus)
+[The Default Menu](https://github.com/maxlandon/gonsole/wiki/Menus#the-default-menu)
+[Creating Menus](https://github.com/maxlandon/gonsole/wiki/Menus#creating-menus)
+[Switching between Menus](https://github.com/maxlandon/gonsole/wiki/Menus#switching-between-menus)
 </details>
 
 * [Configurations Overview](https://github.com/maxlandon/gonsole/wiki/Configurations-Overview)
