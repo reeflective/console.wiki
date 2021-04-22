@@ -82,3 +82,5 @@ serverMenu.SetHistoryCtrlR("main history source", &ClientHistory)
 // And it becomes the alternative history source in the remote menu
 remoteMenu.SetHistoryAltR("alternative history source", &ClientHistory)
 ```
+
+[history-source-across-menus-gif]()
