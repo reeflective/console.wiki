@@ -176,6 +176,8 @@ type MyCommand struct {
 	} `group:"core options"`
 }
 
+func BindCommandAndCompletions(serverMenu *gonsole.Menu) {
+
         // Binding the command
 	myCommand := serverMenu.AddCommand("mycommand",                                     // The name by which you invoke the command
 		"a short description that will be used by completions and hints",           // Short description
@@ -192,6 +194,7 @@ type MyCommand struct {
         // Binding completions to some of the Option arguments
         myCommand.AddOptionCompletionDynamic("Save", console.Completer.LocalPathAndFiles)
         myCommand.AddOptionCompletion("Format", console.Completer.ClientInterfaceAddrs) // Not logical, just for demo.
+} 
 ```
 
 
@@ -284,5 +287,6 @@ the Completion engine accepts lists of completion groups: it will combine them f
 they are in the completion groups list. 
 
 Such an example:
+
 ![multiple-groups](../assets/stacking-completions.gif)
 
