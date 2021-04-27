@@ -18,6 +18,7 @@ These completers accept a single rune prefix, which when detected anywhere in th
 **Notes**: 
 - You NEED to pass a function returning a `TabDisplayList` group, which its descriptions map populated for every var. Go to the section below to understand why.
 - As you can see, these variable completion groups are specific to a given menu.
+- It is **STRICTLY FORBIDDEN** to use the `%` expansion, due to its usage as a string formatter in Go, and how I use it when forging completion lists.
 
 
 # Expansion Parsing & Evaluation
