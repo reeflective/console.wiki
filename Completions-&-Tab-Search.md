@@ -11,3 +11,8 @@ A few notes (applies to both Vim and Emacs modes):
 **And a demonstration of using Tab Completion search:**
 
 ![tab-search-gif](https://github.com/maxlandon/gonsole/blob/assets/tab-search.gif)
+
+A few notes also needed:
+* Most of the time, when you insert a candidate selected, it will escape the search mode, but it's not 100% reliable.
+* Don't be fooled by hints, which might be a bit out of sync on edge cases.
+* Lastly, you can always escape the Search Mode with `CtrlG`, or `Esc`.
