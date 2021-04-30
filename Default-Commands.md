@@ -87,4 +87,4 @@ And then, once declared, binding this command to the config root command:
 Any level of nesting is possible on this subcommand as well: the function above returns 
 a `*Command` type to which you can attach everything like in other commands.
 
-[config-save-pic]()
+![config-save-pic](https://github.com/maxlandon/gonsole/blob/assets/config-save.png)

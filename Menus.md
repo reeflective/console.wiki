@@ -88,5 +88,5 @@ one above. Notice the changes in prompt strings and the command sets:
 
 ![switch-menus-gif](https://github.com/maxlandon/gonsole/blob/assets/switch-menus.gif)
 
-Note that in this example, one history sources is bound to 2 different keys for different 
-menus, that is why you see twice the same history, along with 2 others.
+(Note that in this example, one history sources is bound to 2 different keys for different 
+menus, that is why you see twice the same history, along with 2 others)
