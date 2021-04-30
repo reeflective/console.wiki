@@ -30,7 +30,7 @@ These tokens can be highlighted with a given color/escape, and its the value for
 that we have added user-provided expansion variables (env vars) for a given context. These are tokens for which you can also
 choose the color.
 
-[syntax-highlighting-config]()
+![syntax-highlighting-config](https://github.com/maxlandon/gonsole/blob/assets/syntax-highlighting-config.gif)
 
 
 # Per-menu settings
