@@ -12,7 +12,7 @@ serverMenu.AddExpansionCompletion('$', console.Completer.EnvironmentVariables)
 These completers accept a single rune prefix, which when detected anywhere in the shell 
 (even in the middle of a path), will give you these completion groups to use.
 
-[complete-env-gif]()
+![complete-env-gif](https://github.com/maxlandon/gonsole/blob/assets/complete-env.gif)
 
 
 **Notes**: 
@@ -27,4 +27,4 @@ In addition to providing completion for these expanded variables, the shell will
 the user enters a command line input that contains these. For doing that, the shell calls the completer again at 
 execution time, and replaces all keys found in the line:
 
-[evaluate-env-gif]()
+![evaluate-env-gif](https://github.com/maxlandon/gonsole/blob/assets/evaluate-env.gif)

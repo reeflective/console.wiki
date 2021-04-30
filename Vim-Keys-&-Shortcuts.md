@@ -91,7 +91,7 @@ Yank/paste operations of any sort can occur and be assigned to registers. An exa
 
 You can also show and cycle through your current registers (as completions) with `Alt"`.
 
-[vim-registers-demo-gif]
+![vim-registers-demo-gif](https://github.com/maxlandon/gonsole/blob/assets/vim-registers-demo.gif)
 
 
 ------
