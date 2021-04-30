@@ -145,7 +145,7 @@ func CompleteURL(last string) (prefix string, completions []*readline.Completion
 }
 ```
 
-[url-completer-gif]()
+![url-completer-gif](https://github.com/maxlandon/gonsole/blob/assets/url-completer.gif)
 
 
 # Binding Completions
@@ -233,7 +233,7 @@ var grid = &readline.CompletionGroup {
 completions = append(completions, grid) // Adds up to any existing list of completion groups to be passed to the shell.
 ```
 
-![tab-grid](../assets/grid.gif)
+![tab-grid](https://github.com/maxlandon/gonsole/blob/assets/grid.gif)
 
 
 #### Lists 
@@ -259,7 +259,7 @@ var optionsList = &readline.CompletionGroup{
 }
 ```
 
-![tab-list](../assets/list.gif)
+![tab-list](https://github.com/maxlandon/gonsole/blob/assets/list.gif)
 
 
 #### Maps
@@ -277,7 +277,7 @@ var commandHistory = &readline.CompletionGroup{
 }
 ```
 
-![tab-map](../assets/map.gif)
+![tab-map](https://github.com/maxlandon/gonsole/blob/assets/map.gif)
 
 
 ## Stacking completion groups
@@ -288,5 +288,5 @@ they are in the completion groups list.
 
 Such an example:
 
-![multiple-groups](../assets/stacking-completions.gif)
+![multiple-groups](https://github.com/maxlandon/gonsole/blob/assets/stacking-completions.gif)
 
