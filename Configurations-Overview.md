@@ -87,9 +87,9 @@ of the settings applying on the fly. Note that:
 - Each menu has a default set of color/effect callbacks you can use.
 - **Each space passed in the prompt string must be escaped with `\`**
 
-[config-commands-pic]()
+![config-commands-pic](https://github.com/maxlandon/gonsole/blob/assets/config-commands.gif)
 
-Go to the next page, ["Defaul Commands"](https://github.com/maxlandon/gonsole/wiki/Prompts-&-Input-Modes), to see
+Go to the next page, ["Default Commands"](https://github.com/maxlandon/gonsole/wiki/Prompts-&-Input-Modes), to see
 how to declare this command on the console.
 
 
@@ -97,7 +97,7 @@ how to declare this command on the console.
 
 The current configuration, spanning all available menus, can be exported either to a file, or printed to STDOUT.
 
-[config-export-pic]()
+![config-export-pic](https://github.com/maxlandon/gonsole/blob/assets/config-export.gif)
 
 Or programmatically accessible:
 ```go
