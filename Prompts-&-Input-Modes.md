@@ -47,4 +47,4 @@ they can only export their newly changed configuration to a file or to STDOUT.
 Go to the [Default Commands](https://github.com/maxlandon/gonsole/wiki/Default-Commands) page to see how to enhance/enlarge these 
 possibilities.
 
-[modify-prompt-on-the-fly-gif]
+![modify-prompt-on-the-fly-gif](https://github.com/maxlandon/gonsole/blob/assets/modify-prompt-on-the-fly.gif)

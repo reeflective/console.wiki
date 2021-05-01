@@ -87,7 +87,7 @@ of the settings applying on the fly. Note that:
 - Each menu has a default set of color/effect callbacks you can use.
 - You can use non-redundant spaces in your prompt strings, all redundances will be deleted at parsing time.
 
-![config-commands-pic](https://github.com/maxlandon/gonsole/blob/assets/modify-prompt-on-the-fly.gif)
+![config-commands-pic](https://github.com/maxlandon/gonsole/blob/assets/config-commands.gif)
 
 Go to the next page, ["Default Commands"](https://github.com/maxlandon/gonsole/wiki/Prompts-&-Input-Modes), to see
 how to declare this command on the console.
