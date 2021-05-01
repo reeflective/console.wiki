@@ -85,9 +85,9 @@ The library includes a default "config" command, that allows the user to manipul
 Some settings apply to all menus, and some others (prompt settings), are specific to each. Below a demonstration
 of the settings applying on the fly. Note that:
 - Each menu has a default set of color/effect callbacks you can use.
-- **Each space passed in the prompt string must be escaped with `\`**
+- You can use non-redundant spaces in your prompt strings, all redundances will be deleted at parsing time.
 
-![config-commands-pic](https://github.com/maxlandon/gonsole/blob/assets/config-commands.gif)
+![config-commands-pic](https://github.com/maxlandon/gonsole/blob/assets/modify-prompt-on-the-fly.gif)
 
 Go to the next page, ["Default Commands"](https://github.com/maxlandon/gonsole/wiki/Prompts-&-Input-Modes), to see
 how to declare this command on the console.
