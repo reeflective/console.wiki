@@ -26,7 +26,7 @@ if it was, but there really are many possibilities of passing it here and there.
 As usual, **I suggest to read the documentation (1) in order, (2) recompiling and testing your
 project regularly**. And this for 2 reasons: catch your bugs quick, or notify me quick: this
 library works quite bug-free as compared to its feature set, but it has not been tested out by
-tens of persons. The list of files is given in a structured way below if you need a bit of code summary. 
+tens of persons. 
 You might find that the documentation is quite long for an "easy-to-use" console library. Don't be fooled
 by the length: once you get it, it should be blazingly fast and easy to use.
 
@@ -49,6 +49,3 @@ by the length: once you get it, it should be blazingly fast and easy to use.
 - [Completions & Tab Search](https://github.com/maxlandon/gonsole/wiki/Completions-&-Tab-Search)
 - [Help and config commands](https://github.com/maxlandon/gonsole/wiki/Help-&-Config-Commands)
 
-
--------
-## File Contents
