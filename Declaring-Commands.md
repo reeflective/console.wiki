@@ -37,6 +37,11 @@ func (m *MyCommand) Execute(args []string) (err error) {
 }
 ```
 
+Note that because the struct implements the `Execute(args []string) error` function, it thus implements
+the `Commander` type, which is an interface that defines what is a valid command. You will/have noticed,
+the `func() Commander { return &MyCommand{} }` assignments each time we bind a new command.
+
+
 # Binding the command
 
 Now that we have the command implementation stub, we need to bind it to the console. You can either bind it 
@@ -55,7 +60,7 @@ We use our server context example here. This can be done in two ways:
 		"a longer description, printed when -h flags or help commands are invoked", // Long description
 		"core",                                                                     // The group of the command (for logical structuring purposes)
 		[]string{""},                                                               // Any filters which might hide/show the command
-		func() interface{} { return &SaveConfig{} })                                // Generator function, yielding instances of this command. RETURN A POINTER TO THE STRUCT !
+		func() Commander { return &SaveConfig{} })                                // Generator function, yielding instances of this command. RETURN A POINTER TO THE STRUCT !
 ```
 
 **Notes:** 
@@ -79,7 +84,7 @@ cmd.ShortDescription = "a short description that will be used by completions and
 cmd.LongDescription = "a longer description, printed when -h flags or help commands are invoked"
 cmd.Group = "core"
 cmd.Filters = []string{""}
-cmd.Data = func() interface{} { return &SaveConfig{} })
+cmd.Data = func() Commander { return &SaveConfig{} })
 ```
 
 And then, bind it:
@@ -141,7 +146,7 @@ mySubCommand := myCommand.AddCommand("mySubCommand",
                                         "long description", 
                                         "core",
                                         []string{""},
-                                        func() interface{} { return &MySubCommand })  // Again: RETURN THE POINTER
+                                        func() Commander { return &MySubCommand })  // Again: RETURN THE POINTER
 ```
 
 

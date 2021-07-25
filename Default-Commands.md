@@ -81,7 +81,7 @@ And then, once declared, binding this command to the config root command:
 		"",
 		"user-added config commands",
 		[]string{""},
-		func() interface{} { return &SaveConfig{} })
+		func() Commander { return &SaveConfig{} })
 ```
 
 Any level of nesting is possible on this subcommand as well: the function above returns 
