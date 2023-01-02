@@ -15,9 +15,9 @@ Therefore, library users can:
         - [Important note](#important-note)
     - [2) Alternative: implementing oh-my-posh `SegmentWriter`](#2-alternative-implementing-oh-my-posh-segmentwriter)
         - [Binding directly to oh-my-posh](#binding-directly-to-oh-my-posh)
-- [Referencing the segment in a configuration](#referencing-the-segment-in-a-configuration)
-- [Loading a prompt configuration](#loading-a-prompt-configuration)
-- [References and documentation](#references-and-documentation)
+    - [Referencing the segment in a configuration](#referencing-the-segment-in-a-configuration)
+    - [Loading a prompt configuration](#loading-a-prompt-configuration)
+    - [References and documentation](#references-and-documentation)
 
 _Note it is not mandatory to register a custom segment before loading a configuration making use of it.
 You could as well go the next section of this page, and add this code hereafter. The prompt engine 
@@ -113,7 +113,7 @@ func main() {
 }
 ```
 
-# Referencing the segment in a configuration
+## Referencing the segment in a configuration
 The following is an extracted snippet of the [example application prompt configuration](https://github.com/reeflective/console/tree/main/example):
 ```json
     "blocks": [
@@ -129,7 +129,7 @@ The following is an extracted snippet of the [example application prompt configu
                 ... other segments
 ```
 
-# Loading a prompt configuration
+## Loading a prompt configuration
 
 Now that we have our custom segment, we need to load a custom prompt configuration should we want to,
 for a given menu. Please see [here] for a complete documentation on how to write this configuration.
@@ -154,7 +154,7 @@ func createMenu(c *console.Console) {
 }
 ```
 
-# References and documentation
+## References and documentation
 
 - [Here](https://ohmyposh.dev/docs) for an introduction to the oh-my-posh prompt concepts. 
 - [Here](https://ohmyposh.dev/docs/configuration/overview) for documentation on how to write configurations and segments.
