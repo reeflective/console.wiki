@@ -7,8 +7,17 @@ Therefore, library users can:
 - Use those segments in a prompt configuration file loaded by default (or not) in their applicaiton. 
 - Make use of all the builtin prompt segments offered by Oh-My-Posh.
 
+# Table of Contents
 
-## Writing a prompt segment
+- [Table of Contents](#table-of-contents)
+    - [1) Implementing](#1-implementing)
+        - [Binding through the console](#binding-through-the-console)
+        - [Important note](#important-note)
+    - [2) Alternative: implementing oh-my-posh `SegmentWriter`](#2-alternative-implementing-oh-my-posh-segmentwriter)
+        - [Binding directly to oh-my-posh](#binding-directly-to-oh-my-posh)
+- [Referencing the segment in a configuration](#referencing-the-segment-in-a-configuration)
+- [Loading a prompt configuration](#loading-a-prompt-configuration)
+- [References and documentation](#references-and-documentation)
 
 _Note it is not mandatory to register a custom segment before loading a configuration making use of it.
 You could as well go the next section of this page, and add this code hereafter. The prompt engine 
@@ -16,7 +25,7 @@ would still work as intended._
 
 Additionally, note that both methods below (1 and Alternative) will result in exactly the same functionning.
 
-### 1) Implementing 
+## 1) Implementing 
 In order to spare users from having to import oh-my-posh (which requires import `replace` directives 
 in the go.mod), a slightly restrained `SegmentWriter` interface is declared by the console:
 ```go
@@ -59,8 +68,15 @@ Then, register this segment to the prompt library (available for all menus) is a
     menu := app.CurrentMenu().Prompt().AddSegment("module", module)
 ```
 
-### Alternative: implementing oh-my-posh `SegmentWriter`
-For those would need, for some reason, to access lower-level properties of a prompt segment,
+### Important note
+Due to the way the console will wrap your provided `Segment` into a compliant oh-my-posh one,
+any reference to the segment's struct fields in the template string will need to be prefixed
+with `Segment`, such as `{{ .Segment.Value1 }}` or `{{ .Segment.Value2 }}`.
+
+This does not apply to the following method.
+
+## 2) Alternative: implementing oh-my-posh `SegmentWriter`
+For those who would need, for some reason, to access lower-level properties of a prompt segment,
 they can also satisfy the following -slightly enlarged- prompt segment interface:
 ```go
 package oh-my-posh/src
@@ -71,8 +87,8 @@ import (
 )
 
 type SegmentWriter interface {
-	Enabled() bool
-	Template() string
+    Enabled() bool
+    Template() string
     Init(props properties.Properties, env platform.Environment) {
 }
 ```
@@ -97,7 +113,23 @@ func main() {
 }
 ```
 
-## Loading a prompt configuration
+# Referencing the segment in a configuration
+The following is an extracted snippet of the [example application prompt configuration](https://github.com/reeflective/console/tree/main/example):
+```json
+    "blocks": [
+        {
+            "alignment": "left",
+            "newline": true,
+            "segments": [
+                {
+                    "style": "plain",
+                    "template": " using (<#df2e1c>{{ .Segment }}</>) ",
+                    "type": "module"
+                }
+                ... other segments
+```
+
+# Loading a prompt configuration
 
 Now that we have our custom segment, we need to load a custom prompt configuration should we want to,
 for a given menu. Please see [here] for a complete documentation on how to write this configuration.
@@ -108,22 +140,21 @@ our `module` segment in pretty much any block of the prompt (primary/secondary/R
 Coming back to our [newly created menu](./Menus#Creating-Menus):
 ```go
 func createMenu(c *console.Console) {
-	clientMenu := c.NewMenu("client")
+    clientMenu := c.NewMenu("client")
 
-	prompt := clientMenu.Prompt()
-        
-	// Add custom segments to the prompt library.
+    prompt := clientMenu.Prompt()
+
+    // Add custom segments to the prompt library.
     // (again, can be used by all menu engines)
-	prompt.AddSegment("module", module)
-        
+    prompt.AddSegment("module", module)
+
     // Load a configuration file on the system,
     // where we actually use our new prompt segment.
-	prompt.LoadConfig("prompt.omp.json")
+    prompt.LoadConfig("prompt.omp.json")
 }
 ```
 
-## References and documentation
+# References and documentation
 
-See: 
 - [Here](https://ohmyposh.dev/docs) for an introduction to the oh-my-posh prompt concepts. 
 - [Here](https://ohmyposh.dev/docs/configuration/overview) for documentation on how to write configurations and segments.

@@ -1,6 +1,4 @@
 
-# Different menus
-
 One of the key differences between this application library and most others is the ability
 to easily declare different "menus", in which commands (and some other things) are segregated.
 An example often seen out there in the security field, is programs consisting of commands ran
@@ -10,7 +8,7 @@ The list of things that are specific to a menu grossly includes:
 - Prompt strings and their lower-level settings
 
 
-# The default menu
+## The default menu
 
 By default, when a new console is instantiated, a menu named "" is created, and many methods
 such as `console.Add()`, `console.AddCommand()` will attach commands and stuff to this default menu.
@@ -26,21 +24,29 @@ In our case the base `""` menu is the current one by default, so you can grab
 it like this, and then manipulate it. It should be better for consistency.
 
 
-# Creating menus 
+## Creating menus 
 
 In our tutorials we will use 1 other menu: a `client` one, which might be a scenario for a SSH client.
 We will separate everything related to this new menu (prompts, handlers, history, commands, etc) in 
 a separate function:
 ```go
-
 func createMenu(c *console.Console) {
 	clientMenu := c.NewMenu("client")
 
     // ... here we will setup the menu stuff.
 }
+
+...
+
+func main() {
+    app := console.New()
+    configureReadline(app)
+
+    createMenus(app)
+}
 ```
 
-# Switching between menus
+## Switching between menus
 
 To make the server menu as the current one (remember the `""` (default) menu is still the current):
 ```go
