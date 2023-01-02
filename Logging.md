@@ -17,7 +17,7 @@ is redisplay below it.
 func (c *Console) LogTransient(msg string, args ...interface{})
 ```
 
-You might want to use this snippet for logging asynchronous things (generally coming 
+You might use something like this snippet for logging asynchronous things (generally coming 
 from somewhere else than a command's run function):
 ```go
 asyncLog <-logChan

@@ -3,9 +3,9 @@ One of the key differences between this application library and most others is t
 to easily declare different "menus", in which commands (and some other things) are segregated.
 An example often seen out there in the security field, is programs consisting of commands ran
 on a server (the server menu), and commands ran on a remote host. 
-The list of things that are specific to a menu grossly includes:
-- Command sets (structured by groups)
-- Prompt strings and their lower-level settings
+The list of things that are specific to each menu includes:
+- Command sets/trees
+- Prompt engines and their configuration
 - Command history sources
 
 

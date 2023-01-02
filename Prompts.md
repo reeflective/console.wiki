@@ -1,8 +1,8 @@
 
 The console makes use of [oh-my-posh](https://github.com/JanDeDobbeleer/oh-my-posh) prompt engines for each menu.
 This allows users to have a cross-platform, versatile and customizable prompt system.
+Courtesy of @JanDeDobbeleer and its amazing maintenance and code, users now can:
 
-Therefore, library users can:
 - Write custom prompt segments, specific to their application logic and/or to a console menu.
 - Use those segments in a prompt configuration file loaded by default (or not) in their applicaiton. 
 - Make use of all the builtin prompt segments offered by Oh-My-Posh.
@@ -19,13 +19,13 @@ Therefore, library users can:
     - [Loading a prompt configuration](#loading-a-prompt-configuration)
     - [References and documentation](#references-and-documentation)
 
-_Note it is not mandatory to register a custom segment before loading a configuration making use of it.
+## 1) Implementing 
+_Note: It is not mandatory to register a custom segment before loading a configuration making use of it.
 You could as well go the next section of this page, and add this code hereafter. The prompt engine 
 would still work as intended._
 
-Additionally, note that both methods below (1 and Alternative) will result in exactly the same functionning.
+Additionally, note that both methods (here and Alternative) will result in exactly the same functionning.
 
-## 1) Implementing 
 In order to spare users from having to import oh-my-posh (which requires import `replace` directives 
 in the go.mod), a slightly restrained `SegmentWriter` interface is declared by the console:
 ```go
