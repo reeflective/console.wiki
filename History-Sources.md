@@ -1,4 +1,11 @@
 
+# Table of Contents
+
+- [Table of Contents](#table-of-contents)
+    - [Introduction & Notes](#introduction--notes)
+    - [File-based command history](#file-based-command-history)
+    - [Custom sources](#custom-sources)
+
 ## Introduction & Notes
 
 The console uses the underlying [readline history mechanism](https://github.com/reeflective/readline) for providing command history in your application. 
@@ -49,7 +56,7 @@ func main() {
     menu.DeleteHistorySource()
         
     // (Alternatively, delete one history source by name)
-    // This also deletes the default in-memory one.
+    // (Here the effect is the same as the call above)
     menu.DeleteHistorySource(menu.Name())
         
     // Add our file-based source.
