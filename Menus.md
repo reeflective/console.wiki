@@ -6,6 +6,7 @@ on a server (the server menu), and commands ran on a remote host.
 The list of things that are specific to a menu grossly includes:
 - Command sets (structured by groups)
 - Prompt strings and their lower-level settings
+- Command history sources
 
 
 ## The default menu
