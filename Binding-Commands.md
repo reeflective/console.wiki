@@ -2,6 +2,16 @@
 You should now have a configured shell readline, created menus, and prompts setup for each.
 We can now come to the core of the application: commands.
 
+# Table of Contents
+
+- [Table of Contents](#table-of-contents)
+    - [Principles](#principles)
+    - [Peculiarities](#peculiarities)
+    - [1) Setting default behavior for the menu](#1-setting-default-behavior-for-the-menu)
+    - [2) Binding classic cobra commands](#2-binding-classic-cobra-commands)
+    - [3) Binding reeflective/flags command trees](#3-binding-reeflectiveflags-command-trees)
+    - [4) Mixing reeflective/flags generated and traditionally declared cobra commands](#4-mixing-reeflectiveflags-generated-and-traditionally-declared-cobra-commands)
+
 ## Principles
 
 - Each menu embeds a `*cobra.Command` type (not nil by default), to which users can bind any
@@ -146,4 +156,10 @@ func main() {
 }
 ```
 
-## 4
+## 4) Mixing reeflective/flags generated and traditionally declared cobra commands
+
+The following section provides precisions and advices in the case where you would happen to use a command
+tree that has been build with interspersed cobra commands, some of them being traditionally declared like
+in Section 2, and others being generated out of structs like in Section 3.
+
+
