@@ -9,9 +9,9 @@ The following snippet shows how to create a new console instance with the follow
 package main
 
 func main() {
-	// Instantiate a new app, with a single, default menu.
-	// All defaults are set, and nothing is needed to make it work
-	app := console.New()
+    // Instantiate a new app, with a single, default menu.
+    // All defaults are set, and nothing is needed to make it work
+    app := console.New()
         
     // ... We will include code in here as we go through the documentation...
         
