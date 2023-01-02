@@ -3,7 +3,7 @@ We first go over how and why to access the underlying readline shell of the cons
 This is mostly because those settings will apply to all menus without distinction.
 
 This documentation only shows things that are peculiar to the console library, or what
-is relevant in this context. An exhaustive documentation for readline can be found [here](https://github.com/reeflective/readline/wiki)
+is relevant in this context. An exhaustive documentation for readline can be found [here](https://github.com/reeflective/readline/wiki).
 
 We will go back to accessing and binding stuff to the readline library later, for things like history sources.
 
