@@ -40,6 +40,7 @@ We can bind both of our handlers like this:
 ```go
 import (
     "io"
+    "github.com/reeflective/console"
 )
 
 func main() {
