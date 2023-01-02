@@ -40,17 +40,17 @@ utility stuff you need for free: formatted help for commands, root to leaf, vari
 Taking our current menu (main), and setting a few things on it:
 ```go
 func main() {
-	app := console.New()
-	configureReadline(app)
-	createMenus(app)
+    app := console.New()
+    configureReadline(app)
+    createMenus(app)
 
     // Our menu of interest, and its root command
-	root := app.CurrentMenu().Command
-    
+    root := app.CurrentMenu().Command
+
     // Set any behavior we want
     root.Long = `An introduction help string before the commands list` 
     root.SetHelpCommand(&customHelpCommand)
-    
+
     // Set Pre/Post runners
     root.PreRunE = myMenuPreRunFunc
     root.PostRunE = myMenuPostRunFunc
@@ -68,16 +68,16 @@ Suppose the following cobra command, wrapped into a function returning a list of
 ```go
 func myMenuCommands() (cmds []*cobra.Command) {
 
-    var versionCmd = &cobra.Command{
-      Use:   "version",
-      Short: "Print the version number of Hugo",
-      Long:  `All software has versions. This is Hugo's`,
-      Run: func(cmd *cobra.Command, args []string) {
-        fmt.Println("Hugo Static Site Generator v0.9 -- HEAD")
-      },
-      // Flags, positional args functions, pre/post runners, etc.
-          
-    cmds = append(cmds, versionCmd)
+    var versioncmd = &cobra.command{
+        use:   "version",
+        short: "print the version number of hugo",
+        long:  `all software has versions. this is hugo's`,
+        run: func(cmd *cobra.command, args []string) {
+        fmt.println("hugo static site generator v0.9 -- head")
+        },
+        // flags, positional args functions, pre/post runners, etc.
+      
+    cmds = append(cmds, versioncmd)
 }
 ```
 
@@ -85,7 +85,7 @@ You then add all of these commands to your menu:
 ```go
 func bindCommands(menu *console.Menu) {
     for _, cmd := range myMenuCommands() {
-            menu.AddCommand(cmd)
+        menu.AddCommand(cmd)
     }
 }
 ```
@@ -104,46 +104,46 @@ func bindCommands(menu *console.Menu) {
 
 ## 3) Binding reeflective/flags command trees
 
-If you are using only [reeflective/flags](https://github.com/reeflective/flags) to your commands, this simple snippet is sufficient to bind
-them to the console, and everything will be taken care of out of the box (completions and reset).
+If you are using only [reeflective/flags](https://github.com/reeflective/flags) to generate your cobra commands, this simple snippet is sufficient 
+to bind them to the console, and everything will be taken care of out of the box (completions and reset).
 In this case, your application is ready to run. The [example application](https://github.com/reeflective/console/tree/main/example) uses such a configuration.
 
 ```go
 func getCommands() (*cobra.Command, *carapace.Carapace) {
-	// Our root command structure encapsulates
-	// the entire command tree for our application.
-	rootData := &commands.Root{}
+    // Our root command structure encapsulates
+    // the entire command tree for our application.
+    rootData := &commands.Root{}
 
     // Add validations
-	var opts []flags.OptFunc
-	opts = append(opts, flags.Validator(validator.New()))
+    var opts []flags.OptFunc
+    opts = append(opts, flags.Validator(validator.New()))
 
     // Generate the command tree
-	rootCmd := genflags.Generate(rootData, opts...)
+    rootCmd := genflags.Generate(rootData, opts...)
 
     // Set any details we want to the root.
-	rootCmd.SilenceUsage = true
-	rootCmd.Short = shortUsage
-	commands.AddCommandsLongHelp(rootCmd)
+    rootCmd.SilenceUsage = true
+    rootCmd.Short = shortUsage
+    commands.AddCommandsLongHelp(rootCmd)
 
     // Generate the completion engine, which also takes care
     // of calling cobra for binding the reset routines.
-	comps, _ := completions.Generate(rootCmd, rootData, nil)
+    comps, _ := completions.Generate(rootCmd, rootData, nil)
 
-	return rootCmd, comps
+    return rootCmd, comps
 }
 
 ...
 
 func main() {
-	app := console.New()
-	configureReadline(app)
-	createMenus(app)
-	menu := app.CurrentMenu()
+    app := console.New()
+    configureReadline(app)
+    createMenus(app)
+    menu := app.CurrentMenu()
 
     // Bind the generated commands and completions.
-	menu.Command, menu.Carapace = getCommands()
-
+    menu.Command, menu.Carapace = getCommands()
 }
 ```
 
+## 4
