@@ -1,6 +1,6 @@
 
 The following snippet shows how to create a new console instance with the following defaults:
-- A default [readline keymap configuration](https://github.com/reeflective/readline/readline.yml) (Emacs mode).
+- A default [readline keymap configuration](https://github.com/reeflective/readline/tree/master/readline.yml) (Emacs mode).
 - A default -main- menu, with an empty command tree.
 - Bound to this menu, an in-memory history source.
 - Also bound, an [oh-my-posh prompt engine] with its default configuration loaded.

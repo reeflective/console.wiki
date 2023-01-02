@@ -28,28 +28,29 @@ it like this, and then manipulate it. It should be better for consistency.
 
 # Creating menus 
 
-In our tutorials we will use 2 menus: a `Server` and a `Remote`, which might be a scenario for a SSH client.
-If you need several menus, create them like this:
+In our tutorials we will use 1 other menu: a `client` one, which might be a scenario for a SSH client.
+We will separate everything related to this new menu (prompts, handlers, history, commands, etc) in 
+a separate function:
 ```go
-// serverMenu will be the default one, when starting.
-serverMenu := console.NewMenu("Server") 
 
-// remoteMenu will be used later
-remoteMenu := console.NewMenu("Remote") 
+func createMenu(c *console.Console) {
+	clientMenu := c.NewMenu("client")
+
+    // ... here we will setup the menu stuff.
+}
 ```
 
 # Switching between menus
 
-To make the server menu as the current one (remember the `""` menu is still the current):
+To make the server menu as the current one (remember the `""` (default) menu is still the current):
 ```go
-console.SwitchMenu("Server")
+console.SwitchMenu("client")
+console.SwitchMenu("")      // Switch back to default/main
 ```
 
-Below is the usual example of how you want to use these functions in commands. Don't really
-care about the struct itself, look at the `Execute()` function, and how we can introspect
-on the console, and change its state on the fly. We will get back to this on several occasions.
-You probably won't need this command right now, just keep that somewhere and you'll come back
-after the configuration, default commands, and knowing how to declare commands on your own.
+Below is the usual example of how you want to use these functions in commands. 
+The following command "notation" is a [reeflective/flags](https://github.com/reeflective/flags) one, although you could 
+attain the same result in a cobra `RunE(cmd *cobra.Command)` function.
 
 ```go
 // connectHost - A command that might be used to connect to a remote host, via SSH or something.
@@ -59,12 +60,11 @@ type connectHost struct {
         } `positional-args:"yes" required:"yes"`
 }
 
-// Execute - The function that will be executed when the command is invoked
 func (ch *connectHost) Execute(args []string) (err error) {
 
         // At the beginning, we are in our main context (the default one)
         // where we have a bunch of server commands.
-        current := console.CurrentMenu()  // Name: "Server"
+        current := console.CurrentMenu()  // Name: ""
 
         // Here we connect over to our host with our application code, etc.
         // Maybe this might give you state to use later for prompts, etc.
@@ -75,9 +75,9 @@ func (ch *connectHost) Execute(args []string) (err error) {
                 return 
         }
 
-        // Now we switch menus. At the next readline loop, the prompt, command set,
-        // etc. will be those of the new menu, you don't have to deal with any of this.
-        console.SwitchMenu("Remote")
+        // Now we switch menus. At the next readline loop, the prompt, command set, etc. 
+        // will be those of the new menu: you don't have to deal with any of this.
+        console.SwitchMenu("client")
 
         return
 }
