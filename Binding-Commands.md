@@ -8,17 +8,13 @@ We can now come to the core of the application: commands.
     - [Principles](#principles)
     - [Example](#example)
     - [Binding reeflective/flags command trees](#binding-reeflectiveflags-command-trees)
-    - [4) Mixing reeflective/flags generated and traditionally declared cobra commands](#4-mixing-reeflectiveflags-generated-and-traditionally-declared-cobra-commands)
     - [Filtering commands](#filtering-commands)
+    - [Completions](#completions)
 
 ## Principles
 
-- Each menu embeds a `*cobra.Command` type (not nil by default), to which users can bind any
-  number of commands with any desired structure, behavior and specifications.
 - At each command line execution, the active menu will execute the command line with a normal
   call to the command's `Execute()` function, thus triggering the normal cobra execution workflow.
-- Thus, you can also leverage the [reeflective/flags](https://github.com/reeflective/flags) library to generate command trees, mix them with
-  traditionally declared cobra commands, and use all of them in your console application.
 - The cobra model is that of a traditional CLI library: it assumes one command execution per application 
   lifetime. Therefore, we need to take care of resetting commands to a blank state after each execution.
 
@@ -31,7 +27,7 @@ type Commands func() *cobra.Command
 func (m *Menu) SetCommands(cmds Commands)
 ```
 _Note: Since these commands are to be reset/regenerated after each command execution, 
-you should not use `init() {}` functions to initialize and set them up._
+you should not use `init()` functions to initialize and set them up._
 
 
 ## Example
@@ -46,7 +42,6 @@ func myMenuCommands() *cobra.Command {
     root := &cobra.Command{}
         
     // We however set any wished behavior to it.
-    // Set any behavior we want
     root.Long = `An introduction help string before the commands list` 
     root.SetHelpCommand(&customHelpCommand)
 
@@ -123,13 +118,6 @@ func flagsCommands() *cobra.Command {
 }
 ```
 
-## 4) Mixing reeflective/flags generated and traditionally declared cobra commands
-
-The following section provides precisions and advices in the case where you would happen to use a command
-tree that has been build with interspersed cobra commands, some of them being traditionally declared like
-in Section 2, and others being generated out of structs like in Section 3.
-
-
 ## Filtering commands
 There are some cases when a subset of the available commands for a given menu should not be available,
 (they might be specific to some context that is not met, like a given OS, etc.). The `command.Hidden`
@@ -169,3 +157,51 @@ if offline {
 
 The commands that are filtered will also be automatically marked `Hidden` via their cobra field:
 they wont appear in the menu's help/usage strings, and not proposed as completions.
+
+
+## Completions
+
+The console uses the [carapace completion enngine](https://github.com/rsteube/carapace) for providing command completion.
+The following shows how to produce the completions for your commands, taking back
+our example above. Notice the two new calls to `carapace.Gen()`:
+
+```go
+import (
+	"github.com/rsteube/carapace"
+)
+
+func myMenuCommands() *cobra.Command {
+
+    // Root -----------------------------------------------------------
+    // Our root command does not need any name. Even if it had one,
+    // it will be ignored when the menu is being passed a command-line.
+    root := &cobra.Command{}
+    
+    // ... root command settings ...
+    
+    // Generate the completions for this command
+    carapace.Gen(root) 
+        
+
+    // Commands --------------------------------------------------------
+    versioncmd := &cobra.command{
+        use:   "version",
+        short: "print the version number of hugo",
+        long:  `all software has versions. this is hugo's`,
+        run: func(cmd *cobra.command, args []string) {
+        fmt.println("hugo static site generator v0.9 -- head")
+        },
+        // flags, positional args functions, pre/post runners, etc.
+      
+    root.AddCommand(versionCmd)
+        
+    // Our version command might have positional arguments, or flags
+    // arguments to complete: we also generate an engine for this
+    // command, and register completers to it.
+    comps := carapace.Gen(versionCmd)
+    
+    comps.PositionalCompletion(myPositionalCompleter)
+    comps.FlagCompletion(myFlagsCompletion)
+}
+
+```
