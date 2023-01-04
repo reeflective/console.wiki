@@ -6,10 +6,8 @@ We can now come to the core of the application: commands.
 
 - [Table of Contents](#table-of-contents)
     - [Principles](#principles)
-    - [Peculiarities](#peculiarities)
-    - [1) Setting default behavior for the menu](#1-setting-default-behavior-for-the-menu)
-    - [2) Binding classic cobra commands](#2-binding-classic-cobra-commands)
-    - [3) Binding reeflective/flags command trees](#3-binding-reeflectiveflags-command-trees)
+    - [Example](#example)
+    - [Binding reeflective/flags command trees](#binding-reeflectiveflags-command-trees)
     - [4) Mixing reeflective/flags generated and traditionally declared cobra commands](#4-mixing-reeflectiveflags-generated-and-traditionally-declared-cobra-commands)
     - [Filtering commands](#filtering-commands)
 
@@ -21,43 +19,33 @@ We can now come to the core of the application: commands.
   call to the command's `Execute()` function, thus triggering the normal cobra execution workflow.
 - Thus, you can also leverage the [reeflective/flags](https://github.com/reeflective/flags) library to generate command trees, mix them with
   traditionally declared cobra commands, and use all of them in your console application.
+- The cobra model is that of a traditional CLI library: it assumes one command execution per application 
+  lifetime. Therefore, we need to take care of resetting commands to a blank state after each execution.
 
-## Peculiarities
-
-The cobra model is that of a traditional CLI library: it assumes one command execution per application lifetime.
-Therefore, we need to take care of resetting commands to a blank state after each execution.
-
-Fortunately, cobra provides two functions to register such functions:
-- `cobra.OnInitialize(func())`: adds one or more functions to be ran **before** executing a target command.
-- `cobra.OnFinalize(func())`: adds one or more functions to be ran **after** executing the target command.
-
-Users should thus ensure to bind a function reinstantiating their command tree to one of those.
-It is strongly advised to bind them with `OnFinalize()`, although the same effect will be probably
-achieved if used with `OnInitialize()`. Such an example is shown below.
-
-**Note**: _If you happen to use the reeflective/flags library, as in the section below, you won't need to take care of 
-those reset functions: the library will automatically register them, as it also needs them for completion stuff._
-
-
-## 1) Setting default behavior for the menu
-
-Since each menu embeds a root `*cobra.Command` as its parser, we can set various things at the parser level:
-behavior, app-wise help and usage strings, etc... Note that you could even register flags to it, and you
-could call those flags without a preceding command: not very classic, nor very useful, but valid and working still.
-
-Note, though, that one of the advantages of using cobra commands for execution is that you get most of the
-utility stuff you need for free: formatted help for commands, root to leaf, various execution stuff, etc.
-
-Taking our current menu (main), and setting a few things on it:
+Each console menu offers the following function and type to bind commands to it:
 ```go
-func main() {
-    app := console.New()
-    configureReadline(app)
-    createMenus(app)
+// Commands is a function yielding a root cobra.Commmand.
+type Commands func() *cobra.Command
 
-    // Our menu of interest, and its root command
-    root := app.CurrentMenu().Command
+// SetCommands binds the yielder function to the menu.
+func (m *Menu) SetCommands(cmds Commands)
+```
+_Note: Since these commands are to be reset/regenerated after each command execution, 
+you should not use `init() {}` functions to initialize and set them up._
 
+
+## Example
+
+The following shows how to declare and bind a command tree to our menu:
+```go
+func myMenuCommands() *cobra.Command {
+
+    // Root -----------------------------------------------------------
+    // Our root command does not need any name. Even if it had one,
+    // it will be ignored when the menu is being passed a command-line.
+    root := &cobra.Command{}
+        
+    // We however set any wished behavior to it.
     // Set any behavior we want
     root.Long = `An introduction help string before the commands list` 
     root.SetHelpCommand(&customHelpCommand)
@@ -65,21 +53,9 @@ func main() {
     // Set Pre/Post runners
     root.PreRunE = myMenuPreRunFunc
     root.PostRunE = myMenuPostRunFunc
-}
-```
 
-## 2) Binding classic cobra commands
-
-**Important**: Since as mentionned, we need a way to reset commands on each execution loop, you should do 3 things:
-- Declare/bind all your commands with a function returning either a root command, or a list of them.
-- Pass this function in a call to `cobra.OnFinalize()` or `cobra.OnInitialize()`.
-- Do not use `init()` functions for setting up your commands.
-
-Suppose the following cobra command, wrapped into a function returning a list of commands
-```go
-func myMenuCommands() (cmds []*cobra.Command) {
-
-    var versioncmd = &cobra.command{
+    // Commands --------------------------------------------------------
+    versioncmd := &cobra.command{
         use:   "version",
         short: "print the version number of hugo",
         long:  `all software has versions. this is hugo's`,
@@ -88,72 +64,62 @@ func myMenuCommands() (cmds []*cobra.Command) {
         },
         // flags, positional args functions, pre/post runners, etc.
       
-    cmds = append(cmds, versioncmd)
+    root.AddCommand(versionCmd)
 }
 ```
 
-You then add all of these commands to your menu:
+We then bind the root to the menu with this simple call:
 ```go
-func bindCommands(menu *console.Menu) {
-    for _, cmd := range myMenuCommands() {
-        menu.AddCommand(cmd)
-    }
-}
+menu.SetCommands(myMenuCommands)
 ```
 
-Alternatively, if you bound all your commands to a root one that is to be your root parser, and on 
-which you did set various things like in Section 1, you can replace the menu root command altogether:
-```go
-func bindCommands(menu *console.Menu) {
-    myMenuCommandRoot := menuTreeRoot()
-    menu.Command = myMenuCommandRoot
-        
-    // Don't forget to pass this function to cobra for post-run reset.
-    cobra.OnFinalize(func() { menu.Command = menuTreeRoot()})
-}
-```
-
-## 3) Binding reeflective/flags command trees
+## Binding reeflective/flags command trees
 
 If you are using only [reeflective/flags](https://github.com/reeflective/flags) to generate your cobra commands, this simple snippet is sufficient 
 to bind them to the console, and everything will be taken care of out of the box (completions and reset).
 In this case, your application is ready to run. The [example application](https://github.com/reeflective/console/tree/main/example) uses such a configuration.
 
 ```go
-func getCommands() (*cobra.Command, *carapace.Carapace) {
-    // Our root command structure encapsulates
-    // the entire command tree for our application.
-    rootData := &commands.Root{}
+func flagsCommands() *cobra.Command {
+	// Our root command structure encapsulates
+	// the entire command tree for our application.
+	rootData := &commands.Root{}
 
-    // Add validations
-    var opts []flags.OptFunc
-    opts = append(opts, flags.Validator(validator.New()))
+	// Options can be used for several purposes:
+	// influence the flags naming conventions, register
+	// other scan handlers for specialized work, etc...
+	var opts []flags.OptFunc
 
-    // Generate the command tree
-    rootCmd := genflags.Generate(rootData, opts...)
+	// One example of specialized handler is the validator,
+	// which checks for struct tags specifying validations:
+	// when found, this handler wraps the generated flag into
+	// a special value which will validate the user input.
+	opts = append(opts, flags.Validator(validator.New()))
 
-    // Set any details we want to the root.
-    rootCmd.SilenceUsage = true
-    rootCmd.Short = shortUsage
-    commands.AddCommandsLongHelp(rootCmd)
+	// Run the scan: this generates the entire command tree
+	// into a cobra root command (and its subcommands).
+	// By default, the name of the command is os.Args[0].
+	rootCmd := genflags.Generate(rootData, opts...)
 
-    // Generate the completion engine, which also takes care
-    // of calling cobra for binding the reset routines.
-    comps, _ := completions.Generate(rootCmd, rootData, nil)
+	// Since we now dispose of a cobra command, we can further
+	// set it up to our liking: modify/set fields and options, etc.
+	// There is virtually no restriction to the modifications one
+	// can do on them, except that their RunE() is already bound.
+	rootCmd.SilenceUsage = true
+	rootCmd.Short = shortUsage
+	rootCmd.Long = shortUsage + "\n" + commands.LongUsage
 
-    return rootCmd, comps
-}
+	// We might also have longer help strings contained in our
+	// various commands' packages, which we also bind now.
+	commands.AddCommandsLongHelp(rootCmd)
 
-...
+	// The completion generator is another example of specialized
+	// scan handler: it will generate completers if it finds tags
+	// specifying what to complete, or completer implementations
+	// by the positional arguments / command flags' types themselves.
+	completions.Generate(rootCmd, rootData, nil)
 
-func main() {
-    app := console.New()
-    configureReadline(app)
-    createMenus(app)
-    menu := app.CurrentMenu()
-
-    // Bind the generated commands and completions.
-    menu.Command, menu.Carapace = getCommands()
+	return rootCmd
 }
 ```
 
