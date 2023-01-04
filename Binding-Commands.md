@@ -10,6 +10,7 @@ We can now come to the core of the application: commands.
     - [Binding reeflective/flags command trees](#binding-reeflectiveflags-command-trees)
     - [Filtering commands](#filtering-commands)
     - [Completions](#completions)
+    - [Accessing commands during execution](#accessing-commands-during-execution)
 
 ## Principles
 
@@ -206,3 +207,20 @@ func myMenuCommands() *cobra.Command {
 ```
 
 Check the carapace [documentation](https://rsteube.github.io/carapace/carapace.html) for writing and register completers.
+
+
+## Accessing commands during execution
+Each console menu embeds the root `cobra.Command` returned by the command yielding
+function we saw in the first [section](./Binding-Commands#example). This is so that you can access the command 
+tree from within your commands: this tree being renewed after each command run, the
+one you will access in your code is always up-to-date.
+
+```go
+var app *console.Console
+
+myCmd := &cobra.Command{}
+
+run := func(cmd *cobra.Command, args []string) {
+    menuRoot := console.CurrentMenu().Command
+}
+```
