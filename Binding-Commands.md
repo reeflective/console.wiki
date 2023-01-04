@@ -11,6 +11,7 @@ We can now come to the core of the application: commands.
     - [2) Binding classic cobra commands](#2-binding-classic-cobra-commands)
     - [3) Binding reeflective/flags command trees](#3-binding-reeflectiveflags-command-trees)
     - [4) Mixing reeflective/flags generated and traditionally declared cobra commands](#4-mixing-reeflectiveflags-generated-and-traditionally-declared-cobra-commands)
+    - [Filtering commands](#filtering-commands)
 
 ## Principles
 
@@ -163,3 +164,42 @@ tree that has been build with interspersed cobra commands, some of them being tr
 in Section 2, and others being generated out of structs like in Section 3.
 
 
+## Filtering commands
+There are some cases when a subset of the available commands for a given menu should not be available,
+(they might be specific to some context that is not met, like a given OS, etc.). The `command.Hidden`
+attribute of `cobra.Commands`, however, will not prevent a hidden command from being run.
+
+Therefore, the following two methods allow users to deactivate/reactivate commands based on one or more 
+given filter words:
+```go
+func (c *Console) HideCommands(filters ...string)
+func (c *Console) ShowCommands(filters ...string)
+```
+
+A command that should be filtered for a given `filter` word should thus be annotated like this:
+```go
+var myCmd &cobra.Command{Annotations: make(map[string]string{})}
+
+// Multiple filters can be specified if comma-separated.
+myCmd.Annotations[console.CommandFilterKey] = "filter1,filter2" 
+```
+
+Then, generally when switching to another menu in the application, and since the command tree changes,
+you would probably do this:
+```go
+console.SwitchMenu("client")
+
+offline := getApplicationNetworkStatus()
+
+// Note that you might want to specify both calls, since you might have 
+// filtered the commands in a previous menu switch, and that this one might 
+// now have network, so you need to unhide the commands.
+if offline {
+    console.HideCommands("networked-commands")
+} else {
+    console.ShowCommands("networked-commands")
+}
+```
+
+The commands that are filtered will also be automatically marked `Hidden` via their cobra field:
+they wont appear in the menu's help/usage strings, and not proposed as completions.
