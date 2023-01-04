@@ -203,5 +203,6 @@ func myMenuCommands() *cobra.Command {
     comps.PositionalCompletion(myPositionalCompleter)
     comps.FlagCompletion(myFlagsCompletion)
 }
-
 ```
+
+Check the carapace [documentation](https://rsteube.github.io/carapace/carapace.html) for writing and register completers.
