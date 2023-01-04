@@ -10,76 +10,15 @@ Courtesy of @JanDeDobbeleer and its amazing maintenance and code, users now can:
 # Table of Contents
 
 - [Table of Contents](#table-of-contents)
-    - [1) Implementing](#1-implementing)
-        - [Binding through the console](#binding-through-the-console)
-        - [Important note](#important-note)
-    - [2) Alternative: implementing oh-my-posh `SegmentWriter`](#2-alternative-implementing-oh-my-posh-segmentwriter)
-        - [Binding directly to oh-my-posh](#binding-directly-to-oh-my-posh)
+    - [Implementing the oh-my-posh `SegmentWriter`](#implementing-the-oh-my-posh-segmentwriter)
+    - [Binding to oh-my-posh](#binding-to-oh-my-posh)
     - [Referencing the segment in a configuration](#referencing-the-segment-in-a-configuration)
     - [Loading a prompt configuration](#loading-a-prompt-configuration)
     - [References and documentation](#references-and-documentation)
 
-## 1) Implementing 
-_Note: It is not mandatory to register a custom segment before loading a configuration making use of it.
-You could as well go the next section of this page, and add this code hereafter. The prompt engine 
-would still work as intended._
-
-Additionally, note that both methods (here and Alternative) will result in exactly the same functionning.
-
-In order to spare users from having to import oh-my-posh (which requires import `replace` directives 
-in the go.mod), a slightly restrained `SegmentWriter` interface is declared by the console:
+## Implementing the oh-my-posh `SegmentWriter`
+A prompt segment writer is any type satisfying the following interface:
 ```go
-// Segment represents a type able to render itself as a prompt segment string.
-// Any number of segments can be registered to the prompt engine, and those
-// segments can then be used by declaration in the prompt configuration file.
-type Segment interface {
-	Enabled() bool
-	Template() string
-}
-```
-
-This interface is quite simple, but also very powerful. It allows library users to declare an arbitrary
-structure, and to use its various fields in a template string in order to provide a prompt segment. The
-following is a very simple example, where we just alias a string, and where we just return the value of
-it. You could as well return a full template in the `Template() string` method.
-```go
-type Module string
-
-func (m Module) Enabled() bool {
-	return string(m) != ""
-}
-
-func (m Module) Template() string {
-	return string(m)
-}
-
-// Your application would probably change the value of this
-// global variable at some point, and the prompt reflects the change in state.
-var module Module = Module("scan/docker/permissions")
-```
-
-### Binding through the console
-Then, register this segment to the prompt library (available for all menus) is as simple as:
-```go
-    app := console.New()
-    configureReadline(app)
-    
-    // We could also call this on any menu, it makes no difference.
-    menu := app.CurrentMenu().Prompt().AddSegment("module", module)
-```
-
-### Important note
-Due to the way the console will wrap your provided `Segment` into a compliant oh-my-posh one,
-any reference to the segment's struct fields in the template string will need to be prefixed
-with `Segment`, such as `{{ .Segment.Value1 }}` or `{{ .Segment.Value2 }}`.
-
-This does not apply to the following method.
-
-## 2) Alternative: implementing oh-my-posh `SegmentWriter`
-For those who would need, for some reason, to access lower-level properties of a prompt segment,
-they can also satisfy the following -slightly enlarged- prompt segment interface:
-```go
-package oh-my-posh/src
 
 import (
 	"github.com/jandedobbeleer/oh-my-posh/platform"
@@ -92,15 +31,34 @@ type SegmentWriter interface {
     Init(props properties.Properties, env platform.Environment) {
 }
 ```
+This interface is quite simple, but also very powerful. It allows library users to declare an arbitrary
+structure, and to use its various fields in a template string in order to provide a prompt segment. The
+following is a very simple example, where we just alias a string, and where we just return the value of
+it. You could as well return a full template in the `Template() string` method.
 
-**NOTE**: _due to the structure of the `oh-my-posh` Go module, you will need to use a replace directive
-in your application go.mod, probably looking like this (notice the /src leaf, because `oh-my-posh`
-declares its go.mod in the `src/` directory of its repository):_
+The following is maybe the simplest segment one can write, from the example console:
 ```go
-replace github.com/jandedobbeleer/oh-my-posh v12.34.2+incompatible => github.com/jandedobbeleer/oh-my-posh/src v0.0.0-20221230190448-3559254292e5
+type Module struct {
+	Type string
+	Path string
+}
+
+func (m Module) Enabled() bool {
+	return string(m.Path) != ""
+}
+
+func (m Module) Template() string {
+	return string(m.Path)
+}
+
+func (m Module) Init(props properties.Properties, env platform.Environment) {
+}
+
+var module = Module{"scan", "protocol/tcp"}
 ```
 
-### Binding directly to oh-my-posh
+
+## Binding to oh-my-posh
 You can then directly register this segment to the `oh-my-posh` library, without going through the console:
 ```go
 
@@ -112,6 +70,11 @@ func main() {
     engine.Segments[engine.SegmentType("module")] = func() engine.SegmentWriter { return module }
 }
 ```
+
+_Note: It is not mandatory to register a custom segment before loading a configuration making use of it.
+You could as well go the next section of this page, and add this code hereafter. The prompt engine 
+would still work as intended._
+
 
 ## Referencing the segment in a configuration
 The following is an extracted snippet of the [example application prompt configuration](https://github.com/reeflective/console/tree/main/example):

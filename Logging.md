@@ -11,7 +11,7 @@ The console thus offers two very simple methods for logging -command or other- o
 ## Transient log
 The first method will actually "push" the prompt below a log line to be printed. In detail,
 the current prompt/line/helpers are cleared, the log output is printed, and the prompt/line
-is redisplay below it.
+is redisplayed below it.
 
 ```go
 func (c *Console) LogTransient(msg string, args ...interface{})

@@ -36,6 +36,7 @@ func switchMenu(c *console.Console) {
 }
 ```
 
+## Binding to the menu 
 We can bind both of our handlers like this:
 ```go
 import (
