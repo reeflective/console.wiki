@@ -8,11 +8,11 @@
 
 ## Introduction & Notes
 
-The console uses the underlying [readline history mechanism](https://github.com/reeflective/readline) for providing command history in your application. 
+The console uses the underlying [readline history mechanism](https://github.com/reeflective/readline/wiki/History-Sources) for providing command history in your application. 
 
 - Each menu has a distinct list of command history sources. You can add as many sources as you want.
 - By default, each menu comes with an in-memory command history, wiped when the application exits.
-- The behavior for history search/completion and movements can be customized with the [readline keymaps configuration](https://github.com/reeflective/readline).
+- The behavior for history search/completion and movements can be customized with the [readline keymaps configuration](https://github.com/reeflective/readline/wiki/Configuration-File).
 
 Still using our current (main) menu:
 ```go
@@ -140,5 +140,3 @@ func (h *ClientHistory) Dump() interface{} {
 	return h.items
 }
 ```
-
-![history-navigation-gif](https://github.com/maxlandon/gonsole/blob/assets/history-source-across-menus.gif)

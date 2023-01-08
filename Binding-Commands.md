@@ -216,11 +216,10 @@ tree from within your commands: this tree being renewed after each command run, 
 one you will access in your code is always up-to-date.
 
 ```go
+// Your console should be a global variable somewhere.
 var app *console.Console
 
-myCmd := &cobra.Command{}
-
 run := func(cmd *cobra.Command, args []string) {
-    menuRoot := console.CurrentMenu().Command
+    menuRoot := app.CurrentMenu().Command
 }
 ```

@@ -56,7 +56,3 @@ Both of the methods above take into account whether the console is currently exe
 this allows you to reuse the same log function in all cases, while benefiting an adjusted behavior.
 When the console is currently executing a command, the prompt will not be redisplayed, so that
 your log output just looks like normal command output.
-
-Here is an example of an application where asynchronous (non-command triggered) logs 
-are pushed, while an executing command is also printing some output to the console. 
-Both use the `LogTransient()` function:

@@ -21,8 +21,8 @@ A prompt segment writer is any type satisfying the following interface:
 ```go
 
 import (
-	"github.com/jandedobbeleer/oh-my-posh/platform"
-	"github.com/jandedobbeleer/oh-my-posh/properties"
+	"github.com/jandedobbeleer/oh-my-posh/src/platform"
+	"github.com/jandedobbeleer/oh-my-posh/src/properties"
 )
 
 type SegmentWriter interface {
@@ -63,7 +63,7 @@ You can then directly register this segment to the `oh-my-posh` library, without
 ```go
 
 import (
-	"github.com/jandedobbeleer/oh-my-posh/engine"
+	"github.com/jandedobbeleer/oh-my-posh/src/engine"
 )
 
 func main() {
@@ -109,7 +109,7 @@ func createMenu(c *console.Console) {
 
     // Add custom segments to the prompt library.
     // (again, can be used by all menu engines)
-    prompt.AddSegment("module", module)
+    engine.Segments[engine.SegmentType("module")] = func() engine.SegmentWriter { return module }
 
     // Load a configuration file on the system,
     // where we actually use our new prompt segment.

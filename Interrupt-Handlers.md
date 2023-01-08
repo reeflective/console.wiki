@@ -28,7 +28,7 @@ func exitCtrlD(c *console.Console) {
 }
 ```
 
-The second is be used in our `client` menu, and which will switch back to the main menu.
+The second is used in our `client` menu, and which will switch back to the main menu.
 ```go
 func switchMenu(c *console.Console) {
     fmt.Println("Switching to main menu")
@@ -49,10 +49,10 @@ func main() {
     
     // Main menu interrupts
     menu := app.CurrentMenu()
-	menu.AddInterrupt(io.EOF, exitCtrlD)
+    menu.AddInterrupt(io.EOF, exitCtrlD)
     
     // Client menu interrupts
     clientMenu := console.Menu("client")
-	clientMenu.AddInterrupt(console.ErrCtrlC, switchMenu)
+    clientMenu.AddInterrupt(console.ErrCtrlC, switchMenu)
 }
 ```

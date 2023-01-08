@@ -11,11 +11,9 @@ The list of things that are specific to each menu includes:
 
 ## The default menu
 
-By default, when a new console is instantiated, a menu named "" is created, and many methods
-such as `console.Add()`, `console.AddCommand()` will attach commands and stuff to this default menu.
-You need to know of this menu thing, because even if you don't intend to use them, some functions
-available in them are not accessible via the console type itself. But there is a good news...
-
+By default, when a new console is instantiated, a menu named `""` (empty name) is created.
+You need to know of this menu thing, because even if you don't intend to use more than one, 
+some functions available in them are not accessible via the `Console` type itself. 
 To grab the current menu:
 ```go
 mainMenu := console.CurrentMenu()
@@ -27,9 +25,9 @@ it like this, and then manipulate it. It should be better for consistency.
 
 ## Creating menus 
 
-In our tutorials we will use 1 other menu: a `client` one, which might be a scenario for a SSH client.
-We will separate everything related to this new menu (prompts, handlers, history, commands, etc) in 
-a separate function:
+In our tutorials we will use one other menu: a `client` one, which might be a scenario for a SSH client.
+
+We will separate everything related to this new menu (prompts, handlers, history, commands, etc) later.
 ```go
 func createMenu(c *console.Console) {
 	clientMenu := c.NewMenu("client")
@@ -89,11 +87,3 @@ func (ch *connectHost) Execute(args []string) (err error) {
         return
 }
 ```
-
-The following is an example switching between menus with a function as simple as the 
-one above. Notice the changes in prompt strings and the command sets:
-
-![switch-menus-gif](https://github.com/maxlandon/gonsole/blob/assets/switch-menus.gif)
-
-(Note that in this example, one history sources is bound to 2 different keys for different 
-menus, that is why you see twice the same history, along with 2 others)
