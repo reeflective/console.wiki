@@ -34,7 +34,7 @@ func main() {
     menu := app.CurrentMenu()
         
     // "local history" is the title of the history, used when completing/searching it.
-	menu.AddHistorySourceFile("local history", ".example-history")
+    menu.AddHistorySourceFile("local history", ".example-history")
 }
 ```
 
