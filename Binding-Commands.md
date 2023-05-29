@@ -1,16 +1,17 @@
 
 You should now have a configured shell readline, created menus, and prompts setup for each.
+
 We can now come to the core of the application: commands.
 
 # Table of Contents
 
 - [Table of Contents](#table-of-contents)
     - [Principles](#principles)
-    - [Example](#example)
-    - [Binding reeflective/flags command trees](#binding-reeflectiveflags-command-trees)
+    - [Basic example](#basic-example)
     - [Filtering commands](#filtering-commands)
     - [Completions](#completions)
     - [Accessing commands during execution](#accessing-commands-during-execution)
+    - [Binding reeflective/flags command trees](#binding-reeflectiveflags-command-trees)
 
 ## Principles
 
@@ -31,7 +32,7 @@ _Note: Since these commands are to be reset/regenerated after each command execu
 you should not use `init()` functions to initialize and set them up._
 
 
-## Example
+## Basic example
 
 The following shows how to declare and bind a command tree to our menu:
 ```go
@@ -39,7 +40,8 @@ func myMenuCommands() *cobra.Command {
 
     // Root -----------------------------------------------------------
     // Our root command does not need any name. Even if it had one,
-    // it will be ignored when the menu is being passed a command-line.
+    // it will be ignored when the menu is being passed a command-line
+    // to parse and execute.
     root := &cobra.Command{}
         
     // We however set any wished behavior to it.
@@ -68,6 +70,110 @@ We then bind the root to the menu with this simple call:
 ```go
 menu.SetCommands(myMenuCommands)
 ```
+
+
+## Filtering commands
+There are some cases when a subset of the available commands for a given menu should not be available,
+(they might be specific to some context that is not met, like a given OS, etc.). The `command.Hidden`
+attribute of `cobra.Commands`, however, will not prevent a hidden command from being run.
+
+Therefore, the following two methods allow users to deactivate/reactivate commands based on one or more 
+given filter words:
+```go
+func (c *Console) HideCommands(filters ...string)
+func (c *Console) ShowCommands(filters ...string)
+```
+
+A command that should be filtered for a given `filter` word should thus be annotated like this:
+```go
+var myCmd &cobra.Command{Annotations: make(map[string]string{})}
+
+// Multiple filters can be specified if comma-separated.
+myCmd.Annotations[console.CommandFilterKey] = "filter1,filter2" 
+```
+
+Then, generally when switching to another menu in the application, and since the command tree changes,
+you would probably do this:
+```go
+console.SwitchMenu("client")
+
+offline := getApplicationNetworkStatus()
+
+// Note that you might want to specify both calls, since you might have 
+// filtered the commands in a previous menu switch, and that this one might 
+// now have network, so you need to unhide the commands.
+if offline {
+    console.HideCommands("networked-commands")
+} else {
+    console.ShowCommands("networked-commands")
+}
+```
+
+The commands that are filtered will also be automatically marked `Hidden` via their cobra field:
+they wont appear in the menu's help/usage strings, and not proposed as completions.
+
+
+## Completions
+
+The console uses the [carapace completion engine](https://github.com/rsteube/carapace) for providing command completion.
+The following shows how to produce the completions for your commands, taking back
+our example above. Notice the two new calls to `carapace.Gen()`:
+
+```go
+import (
+	"github.com/rsteube/carapace"
+)
+
+func myMenuCommands() *cobra.Command {
+
+    // Root -----------------------------------------------------------
+    // Our root command does not need any name. Even if it had one,
+    // it will be ignored when the menu is being passed a command-line.
+    root := &cobra.Command{}
+    
+    // ... root command settings ...
+    
+
+    // Commands --------------------------------------------------------
+    versioncmd := &cobra.command{
+        use:   "version",
+        short: "print the version number of hugo",
+        long:  `all software has versions. this is hugo's`,
+        run: func(cmd *cobra.command, args []string) {
+        fmt.println("hugo static site generator v0.9 -- head")
+        },
+        // flags, positional args functions, pre/post runners, etc.
+      
+    root.AddCommand(versionCmd)
+        
+    // Our version command might have positional arguments, or flags
+    // arguments to complete: we also generate an engine for this
+    // command, and register completers to it.
+    comps := carapace.Gen(versionCmd)
+    
+    comps.PositionalCompletion(myPositionalCompleter)
+    comps.FlagCompletion(myFlagsCompletion)
+}
+```
+
+Check the carapace [documentation](https://rsteube.github.io/carapace/carapace.html) for writing and register completers.
+
+
+## Accessing commands during execution
+Each console menu embeds the root `cobra.Command` returned by the command yielding
+function we saw in the first [section](./Binding-Commands#example). This is so that you can access the command 
+tree from within your commands: this tree being renewed after each command run, the
+one you will access in your code is always up-to-date.
+
+```go
+// Your console should be a global variable somewhere.
+var app *console.Console
+
+run := func(cmd *cobra.Command, args []string) {
+    menuRoot := app.CurrentMenu().Command
+}
+```
+
 
 ## Binding reeflective/flags command trees
 
@@ -116,110 +222,5 @@ func flagsCommands() *cobra.Command {
 	completions.Generate(rootCmd, rootData, nil)
 
 	return rootCmd
-}
-```
-
-## Filtering commands
-There are some cases when a subset of the available commands for a given menu should not be available,
-(they might be specific to some context that is not met, like a given OS, etc.). The `command.Hidden`
-attribute of `cobra.Commands`, however, will not prevent a hidden command from being run.
-
-Therefore, the following two methods allow users to deactivate/reactivate commands based on one or more 
-given filter words:
-```go
-func (c *Console) HideCommands(filters ...string)
-func (c *Console) ShowCommands(filters ...string)
-```
-
-A command that should be filtered for a given `filter` word should thus be annotated like this:
-```go
-var myCmd &cobra.Command{Annotations: make(map[string]string{})}
-
-// Multiple filters can be specified if comma-separated.
-myCmd.Annotations[console.CommandFilterKey] = "filter1,filter2" 
-```
-
-Then, generally when switching to another menu in the application, and since the command tree changes,
-you would probably do this:
-```go
-console.SwitchMenu("client")
-
-offline := getApplicationNetworkStatus()
-
-// Note that you might want to specify both calls, since you might have 
-// filtered the commands in a previous menu switch, and that this one might 
-// now have network, so you need to unhide the commands.
-if offline {
-    console.HideCommands("networked-commands")
-} else {
-    console.ShowCommands("networked-commands")
-}
-```
-
-The commands that are filtered will also be automatically marked `Hidden` via their cobra field:
-they wont appear in the menu's help/usage strings, and not proposed as completions.
-
-
-## Completions
-
-The console uses the [carapace completion enngine](https://github.com/rsteube/carapace) for providing command completion.
-The following shows how to produce the completions for your commands, taking back
-our example above. Notice the two new calls to `carapace.Gen()`:
-
-```go
-import (
-	"github.com/rsteube/carapace"
-)
-
-func myMenuCommands() *cobra.Command {
-
-    // Root -----------------------------------------------------------
-    // Our root command does not need any name. Even if it had one,
-    // it will be ignored when the menu is being passed a command-line.
-    root := &cobra.Command{}
-    
-    // ... root command settings ...
-    
-    // Generate the completions for this command
-    carapace.Gen(root) 
-        
-
-    // Commands --------------------------------------------------------
-    versioncmd := &cobra.command{
-        use:   "version",
-        short: "print the version number of hugo",
-        long:  `all software has versions. this is hugo's`,
-        run: func(cmd *cobra.command, args []string) {
-        fmt.println("hugo static site generator v0.9 -- head")
-        },
-        // flags, positional args functions, pre/post runners, etc.
-      
-    root.AddCommand(versionCmd)
-        
-    // Our version command might have positional arguments, or flags
-    // arguments to complete: we also generate an engine for this
-    // command, and register completers to it.
-    comps := carapace.Gen(versionCmd)
-    
-    comps.PositionalCompletion(myPositionalCompleter)
-    comps.FlagCompletion(myFlagsCompletion)
-}
-```
-
-Check the carapace [documentation](https://rsteube.github.io/carapace/carapace.html) for writing and register completers.
-
-
-## Accessing commands during execution
-Each console menu embeds the root `cobra.Command` returned by the command yielding
-function we saw in the first [section](./Binding-Commands#example). This is so that you can access the command 
-tree from within your commands: this tree being renewed after each command run, the
-one you will access in your code is always up-to-date.
-
-```go
-// Your console should be a global variable somewhere.
-var app *console.Console
-
-run := func(cmd *cobra.Command, args []string) {
-    menuRoot := app.CurrentMenu().Command
 }
 ```

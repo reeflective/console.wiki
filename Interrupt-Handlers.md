@@ -9,6 +9,14 @@ underlying readline shell. The latter returns:
 - `io.EOF` error when receiving a `Ctrl-D` keystroke.
 - `console.ErrCtrlC` when receiving a `Ctrl-C` keystroke.
 
+In addition, the console will return handle the following `os.Signal`s even when
+a command is being executed (they are being wrapped into an error for matching):
+```go
+errors.New(syscall.SIGINT.String())
+errors.New(syscall.SIGTERM.String())
+errors.New(syscall.SIGQUIT.String())
+```
+
 ## Writing the handler
 The following shows two different handlers.
 

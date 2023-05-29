@@ -14,7 +14,7 @@ the current prompt/line/helpers are cleared, the log output is printed, and the 
 is redisplayed below it.
 
 ```go
-func (c *Console) LogTransient(msg string, args ...interface{})
+func (c *Console) TransientPrintf(msg string, args ...any)
 ```
 
 You might use something like this snippet for logging asynchronous things (generally coming 
@@ -23,19 +23,19 @@ from somewhere else than a command's run function):
 asyncLog <-logChan
 
 // Refresh the prompt just below.
-console.LogTransient(asyncLog.String())
+console.TransientPrintf(asyncLog.String())
 ```
 
 And/or from within a command runner:
 ```go
 func myCommandRun(cmd *cobra.Command, args []string) error {
-    console.LogTransient("Starting the command")
+    console.TransientPrintf("Starting the command")
     ... do stuff ...
-    console.LogTransient("Doing stuff")
+    console.TransientPrintf("Doing stuff")
 }
 ```
 
-_Note: You will probably may be able to wrap this `LogTransient` function 
+_Note: You will probably may be able to wrap this `TransientPrintf` function 
 into a more versatile logging routine, with different log levels, etc._
 
 
@@ -45,9 +45,9 @@ There may be some cases, though, where you want the current prompt to be left as
 your log event to be printed below it, and a new prompt/input line to be displayed below.
 For this, the following method is given:
 ```go
-func (c *Console) Log(msg string, args ...interface{})
+func (c *Console) Printf(msg string, args ...any)
 ```
-_Note that you might actually end up only using the `LogTransient()` function_
+_Note that you might actually end up only using the `TransientPrintf()` function_
 
 
 ## Behavior when a command is executing
@@ -56,3 +56,4 @@ Both of the methods above take into account whether the console is currently exe
 this allows you to reuse the same log function in all cases, while benefiting an adjusted behavior.
 When the console is currently executing a command, the prompt will not be redisplayed, so that
 your log output just looks like normal command output.
+![logging](https://github.com/reeflective/readline/blob/assets/logging.gif)
