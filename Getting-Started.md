@@ -56,12 +56,12 @@ the customization is made through user-side `inputrc` files.
 The shell configuration and documentation can be found [here](https://github.com/reeflective/readline/wiki).
 
 Of interest for developers using this `console` application is the fact that the shell
-`inputrc` support means that each application using `readline` can declare itself so that
+`inputrc` supports that each application using `readline` can declare itself so that
 per-application user bindings and options apply, like in the legacy GNU readline library.
 
 Therefore, it is highly recommanded to use a unique name for your console application.
 
-An extract of such per-application settings is the following:
+An extract of such per-application settings in a user `inputrc` file is the following:
 ```bash
 # github.com/reeflective/readline Go readline library
 $if ApplicationName 

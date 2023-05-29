@@ -16,7 +16,7 @@ You need to know of this menu thing, because even if you don't intend to use mor
 some functions available in them are not accessible via the `Console` type itself. 
 To grab the current menu:
 ```go
-mainMenu := console.CurrentMenu()
+mainMenu := console.ActiveMenu()
 ```
 
 In our case the base `""` menu is the current one by default, so you can grab 
@@ -39,9 +39,8 @@ func createMenu(c *console.Console) {
 
 func main() {
     app := console.New()
-    configureReadline(app)
 
-    createMenus(app)
+    createMenu(app)
 }
 ```
 
@@ -50,7 +49,7 @@ func main() {
 To make the server menu as the current one (remember the `""` (default) menu is still the current):
 ```go
 console.SwitchMenu("client")
-console.SwitchMenu("")      // Switch back to default/main
+console.SwitchMenu("")       // Switch back to default/main
 ```
 
 Below is the usual example of how you want to use these functions in commands. 
@@ -87,3 +86,7 @@ func (ch *connectHost) Execute(args []string) (err error) {
         return
 }
 ```
+
+Note that you can also safely call `app.SwitchMenu("client")` in asyncrhonous handlers (seen later):
+the shell will ensure that upon switch, the currently available commands are refreshed according
+to the switch.
