@@ -9,3 +9,4 @@
 * [Interrupt handlers](./Interrupt-Handlers)
 * [History Sources](./History-Sources)
 * [Logging](./Logging)
+* [Readline shell](https://github.com/reeflective/readline/wiki)

@@ -89,3 +89,50 @@ opts = append(opts, inputrc.WithMode("xterm-256colors"))             // Force a 
 app.Shell().Opts = opts                // If assigned, those will be used on each user-triggered reload
 app.Shell().Keymap.ReloadConfig(opts)  // If only reloaded through this call, will apply only once.
 ```
+
+
+## Additional Customizations
+
+### Syntax highlighting
+
+Developers can write and bind a custom callback which will apply highlighting to the input buffer, 
+before readline adds its own overlays when it needs to. The callback is the following:
+```go
+// SyntaxHighlighter is a helper function to provide syntax highlighting.
+// Once enabled, set to nil to disable again.
+SyntaxHighlighter func(line []rune) string
+```
+
+The console application is created with a default simple syntax highlighter, which support for command, 
+flag and strings highlighting. Should you need a more complex (or maybe more reliable) syntax highligther, 
+you might use the famous `chroma` library:
+```go
+import "github.com/alecthomas/chroma/quick"
+
+// highlighter uses chroma to highlight the line in an SQL dialect.
+func highlighter(line []rune) string {
+    var highlighted strings.Builder
+
+    err := quick.Highlight(&highlighter, string(input), "sql", "terminal16m", "xcode-dark")
+    if err != nil {
+        return string(line)
+    }
+
+    return highlighted.String()
+}
+
+// Binding the syntax highlighter
+app := console.New("App")                    // The default highlighter is bound in this call.
+app.Shell().SyntaxHighlighter = highlighter  // And is overridden like this.
+```
+
+### Multiline support
+
+By default, the console application comes with classic sh-style input line word splitter, slightly
+modify to add support for multiline, the latter being triggered on several conditions (and upon `Return` 
+keypress, or the keybinding assigned to one of the shell's `accept-line` command variants):
+
+- If the current quote is not closed.   
+- If the last character of the input line is backslash.    
+
+You can override this default behavior by overriding the `AcceptMultiline()` callback of the `app.Shell()`.

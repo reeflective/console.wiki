@@ -17,3 +17,4 @@ the library aims to provide a powerful yet simple-to-use and small API.
 * [Interrupt handlers](./Interrupt-Handlers)
 * [History Sources](./History-Sources)
 * [Logging](./Logging)
+* [Readline shell](https://github.com/reeflective/readline/wiki)
