@@ -3,7 +3,6 @@
 
 #### Developers 
 * [Getting started](./Getting-Started) 
-* [Accessing shell readline](./Readline-Shell)
 * [Menus](./Menus)
 * [Prompts](./Prompts)
 * [Binding commands](./Binding-Commands)

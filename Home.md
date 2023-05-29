@@ -11,7 +11,6 @@ the library aims to provide a powerful yet simple-to-use and small API.
 
 ## Sections 
 * [Getting started](./Getting-Started) 
-* [Accessing shell readline](./Readline-Shell)
 * [Menus](./Menus)
 * [Prompts](./Prompts)
 * [Binding commands](./Binding-Commands)
