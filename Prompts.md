@@ -45,7 +45,7 @@ prompt.Tooltip = func(tip string) string {
 }
 ```
 
-
+-------
 ## (Optional) Using oh-my-posh prompt engine
 
 If you wish to use `oh-my-posh` prompt engines, you can several from high to deep in detail and customization.

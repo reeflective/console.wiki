@@ -1,30 +1,11 @@
 
-# Table of Contents
-
-- [Table of Contents](#table-of-contents)
-    - [Introduction & Notes](#introduction--notes)
-    - [File-based command history](#file-based-command-history)
-    - [Custom sources](#custom-sources)
-
-## Introduction & Notes
+## Introduction
 
 The console uses the underlying [readline history mechanism](https://github.com/reeflective/readline/wiki/History-Sources) for providing command history in your application. 
 
 - Each menu has a distinct list of command history sources. You can add as many sources as you want.
 - By default, each menu comes with an in-memory command history, wiped when the application exits.
 - The behavior for history search/completion and movements can be customized with the [readline keymaps configuration](https://github.com/reeflective/readline/wiki/Configuration-File).
-
-Still using our current (main) menu:
-```go
-func main() {
-    app := console.New()
-    ... configuration ...
-        
-    menu := app.CurrentMenu()
-}
-```
-
-## File-based command history
 
 The console library offers a method to create a history source from a file, shown below.
 Note that by default, the in-memory history source is not removed in the call below: the 
@@ -34,36 +15,10 @@ func main() {
     menu := app.CurrentMenu()
         
     // "local history" is the title of the history, used when completing/searching it.
-    menu.AddHistorySourceFile("local history", ".example-history")
-}
-```
+    menu.AddHistorySourceFile("file history", "/path/to/.example-history")
 
-An alternative, maybe better default solution would be the following snippet:
-It removes the default in-memory history, adds the file-based one as the first
-history source, and then adds again an in-memory history as a secondary source.
-
-(By default, readline allows you to cycle through history sources when completing/searching
-with `CtrlR` (backward) / `CtrlX` (forward) in Emacs mode, or `CtrlR` (backward) in Vim mode.)
-```go
-import (
-    "github.com/reeflective/readline"
-)
-
-func main() {
-    menu := app.CurrentMenu()
-        
-    // Delete all history sources (currently there is only the in-memory one)
-    menu.DeleteHistorySource()
-        
-    // (Alternatively, delete one history source by name)
-    // (Here the effect is the same as the call above)
-    menu.DeleteHistorySource(menu.Name())
-        
-    // Add our file-based source.
-    menu.AddHistorySourceFile("file history", ".example-history")
-        
-    // And add an in-memory history secondary source
-    menu.AddHistorySource("local history", new(readline.MemoryHistory))
+    // Add a custom source, like the one implemented in the next section
+    menu.AddHistorySource("custom history", new(ClientHistory))
 }
 ```
 
